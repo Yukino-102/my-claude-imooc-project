@@ -1,0 +1,286 @@
+<!-- 每日账本 V1.0.1 原型 · 每日账本 · 数据看板 -->
+<!DOCTYPE html><html class="w-full h-full overflow-hidden" lang="zh-CN"><head>
+
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>每日账本 · 数据看板</title>
+<script src="../assets/vendor/tailwindcss.js"></script>
+<script src="../assets/vendor/iconify-icon.min.js"></script>
+<script src="../assets/vendor/echarts.min.js"></script>
+<link rel="stylesheet" href="../assets/css/base.css">
+</head>
+<body data-page="home" class="w-full h-full m-0 overflow-hidden flex items-center justify-center bg-[#EFE4D5] font-sans antialiased text-[#1A1A2E]">
+<div class="relative w-full h-full max-w-[393px] max-h-[852px] bg-[#FFF8EF] overflow-hidden flex flex-col" id="app">
+<main class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden pb-5">
+<header class="px-5 pt-6 pb-1 flex items-start justify-between">
+<div>
+<p class="text-[10px] font-bold tracking-[0.12em] text-[#8B8398]" id="todayLine">11月25日 · 周三</p>
+<h1 class="mt-1 text-[22px] font-black tracking-tight leading-tight">
+<span id="greeting">下午好</span>，<span id="nickname">小林</span>
+<span class="text-[20px]">👋</span>
+</h1>
+<p class="text-[10px] text-[#8B8398] mt-1">今天也把每一笔，记得明明白白。</p>
+</div>
+<div class="flex items-center gap-2 pt-1">
+<a class="relative w-10 h-10 rounded-2xl bg-white border border-[#1A1A2E]/10 flex items-center justify-center shadow-sm" href="budget.html" id="alertBell">
+<iconify-icon class="text-[#1A1A2E]" icon="solar:bell-bold" width="19"></iconify-icon>
+<span class="hidden absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-[#FF5B4D] text-white text-[9px] font-black flex items-center justify-center border-2 border-[#FFF8EF]" id="alertDot">!</span>
+</a>
+<a class="w-10 h-10 rounded-2xl bg-[#1A1A2E] text-[#FFC93C] flex items-center justify-center font-black text-sm shadow-[0_4px_0_#0E0E1A]" href="account.html">
+<span id="avatarChar">小</span>
+</a>
+</div>
+</header>
+<section class="px-4 mt-3">
+<div class="relative overflow-hidden rounded-[30px] bg-[#FF5B4D] px-5 pt-5 pb-4 text-white shadow-[0_20px_40px_-22px_rgba(255,91,77,0.85)]" style="background-color: rgb(77, 199, 255);">
+<div class="absolute -right-6 -top-8 w-28 h-28 rounded-full bg-[#FFC93C]/40"></div>
+<div class="absolute right-12 top-12 w-10 h-10 rounded-full bg-white/15"></div>
+<iconify-icon class="absolute right-3 bottom-16 text-white/10" icon="solar:wallet-money-bold" width="78"></iconify-icon>
+<div class="relative">
+<div class="flex items-center justify-between">
+<span class="rounded-full bg-white/20 px-3 py-1 text-[10px] font-bold">本月支出</span>
+<span class="text-[10px] font-bold text-white/75" id="heroMonth">11月 · 2026</span>
+</div>
+<div class="mt-2.5 flex items-end gap-1">
+<span class="text-[18px] font-black leading-none mb-1">¥</span>
+<span class="text-[44px] leading-none font-black tabular-nums tracking-tight" id="monthExpense">4,354.93</span>
+</div>
+<div class="mt-2 flex items-center gap-2 flex-wrap">
+<span class="inline-flex items-center gap-1 rounded-full bg-white/20 px-2.5 py-1 text-[10px] font-bold" id="momChip"><iconify-icon icon="solar:arrow-right-down-bold" width="11"></iconify-icon><span>较上月 -1%</span></span>
+<span class="text-[10px] font-medium text-white/80" id="budgetHint">预算已用 79%</span>
+</div>
+<a class="mt-3 block" href="budget.html">
+<div class="h-2 rounded-full bg-white/25 overflow-hidden">
+<div class="h-full w-0 rounded-full bg-[#FFC93C] transition-all duration-500" id="budgetBar" style="width: 79%;"></div>
+</div>
+</a>
+<div class="mt-3 grid grid-cols-3 gap-2">
+<div>
+<p class="text-[9px] font-bold text-white/65">本月收入</p>
+<p class="text-[13px] font-black mt-0.5 tabular-nums" id="monthIncome">¥13,000</p>
+</div>
+<div class="border-l border-white/20 pl-2">
+<p class="text-[9px] font-bold text-white/65">本月结余</p>
+<p class="text-[13px] font-black mt-0.5 tabular-nums" id="monthBalance">¥8,645.07</p>
+</div>
+<div class="border-l border-white/20 pl-2">
+<p class="text-[9px] font-bold text-white/65">预算剩余</p>
+<p class="text-[13px] font-black mt-0.5 tabular-nums" id="budgetLeft">¥1,145.07</p>
+</div>
+</div>
+<button class="mt-3 w-full h-11 rounded-2xl bg-[#1A1A2E] text-white text-[13px] font-black flex items-center justify-center gap-2 shadow-[0_4px_0_#0E0E1A] active:translate-y-[2px] active:shadow-[0_2px_0_#0E0E1A] transition" onclick="openAdd()" type="button">
+<iconify-icon icon="solar:add-circle-bold" width="18"></iconify-icon>
+              5 秒记一笔
+            </button>
+</div>
+</div>
+</section>
+<section class="px-4 mt-4">
+<div class="rounded-[26px] bg-white border border-[#1A1A2E]/5 p-4 shadow-[0_16px_35px_-28px_rgba(26,26,46,0.5)]">
+<div class="flex items-start justify-between">
+<div>
+<p class="text-[9px] font-bold tracking-[0.18em] text-[#FF5B4D]">支出地图 · <span id="catMonth">11月</span></p>
+<h2 class="text-[19px] font-black tracking-tight mt-0.5">钱去哪了</h2>
+</div>
+<a class="text-[10px] font-bold text-[#8B8398] flex items-center gap-0.5 mt-1" href="stats.html">
+              完整统计
+              <iconify-icon icon="solar:alt-arrow-right-bold" width="12"></iconify-icon>
+</a>
+</div>
+<div class="mt-1 flex items-center gap-1" id="catWrap">
+<div _echarts_instance_="ec_1795598370529" class="w-[150px] h-[150px] shrink-0" id="catChart" style="user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); position: relative;"><div style="position: relative; width: 150px; height: 150px; padding: 0px; margin: 0px; border-width: 0px; cursor: default;"><canvas data-zr-dom-id="zr_0" height="300" style="position: absolute; left: 0px; top: 0px; width: 150px; height: 150px; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); padding: 0px; margin: 0px; border-width: 0px;" width="300"></canvas></div><div class="" style="position: absolute; display: block; border-style: solid; white-space: nowrap; z-index: 9999999; box-shadow: rgba(0, 0, 0, 0.2) 1px 2px 10px; transition: opacity 0.2s cubic-bezier(0.23, 1, 0.32, 1), visibility 0.2s cubic-bezier(0.23, 1, 0.32, 1), transform 0.4s cubic-bezier(0.23, 1, 0.32, 1); background-color: rgb(26, 26, 46); border-width: 0px; border-radius: 4px; color: rgb(255, 255, 255); font: 10px / 15px &quot;Microsoft YaHei&quot;; padding: 10px; top: 0px; left: 0px; transform: translate3d(-29px, 64px, 0px); border-color: rgb(29, 201, 160); pointer-events: none; visibility: hidden; opacity: 0;">居住<br>¥2,500 · 57.41%</div></div>
+<div class="flex-1 min-w-0 space-y-[9px]" id="catLegend"><div>
+<div class="flex items-center justify-between text-[10px] font-bold">
+<span class="flex items-center gap-1 min-w-0"><span>🏠</span><span class="truncate">居住</span></span>
+<span class="text-[#8B8398] shrink-0 ml-1">57%</span>
+</div>
+<div class="mt-1 h-1.5 rounded-full bg-[#F3EDE4] overflow-hidden">
+<div class="h-full rounded-full" style="width:57%;background:#1DC9A0"></div>
+</div>
+</div><div>
+<div class="flex items-center justify-between text-[10px] font-bold">
+<span class="flex items-center gap-1 min-w-0"><span>🍜</span><span class="truncate">餐饮</span></span>
+<span class="text-[#8B8398] shrink-0 ml-1">10%</span>
+</div>
+<div class="mt-1 h-1.5 rounded-full bg-[#F3EDE4] overflow-hidden">
+<div class="h-full rounded-full" style="width:10%;background:#FF6B5A"></div>
+</div>
+</div><div>
+<div class="flex items-center justify-between text-[10px] font-bold">
+<span class="flex items-center gap-1 min-w-0"><span>📚</span><span class="truncate">学习</span></span>
+<span class="text-[#8B8398] shrink-0 ml-1">7%</span>
+</div>
+<div class="mt-1 h-1.5 rounded-full bg-[#F3EDE4] overflow-hidden">
+<div class="h-full rounded-full" style="width:7%;background:#0EA5A5"></div>
+</div>
+</div><div>
+<div class="flex items-center justify-between text-[10px] font-bold">
+<span class="flex items-center gap-1 min-w-0"><span>🎮</span><span class="truncate">娱乐</span></span>
+<span class="text-[#8B8398] shrink-0 ml-1">6%</span>
+</div>
+<div class="mt-1 h-1.5 rounded-full bg-[#F3EDE4] overflow-hidden">
+<div class="h-full rounded-full" style="width:6%;background:#FF7AA2"></div>
+</div>
+</div></div>
+</div>
+<div class="hidden mt-2 rounded-2xl border-2 border-dashed border-[#EADFD2] bg-[#FCF7EF] px-4 py-5 text-center" id="catEmpty">
+<div class="text-3xl">🧾</div>
+<p class="text-[13px] font-black mt-2">还没有支出记录</p>
+<p class="text-[10px] text-[#8B8398] mt-1">记下第一笔，就能看到钱去哪了。</p>
+<button class="mt-3 px-4 h-9 rounded-full bg-[#FF5B4D] text-white text-[11px] font-bold" onclick="openAdd()" type="button">现在记一笔</button>
+</div>
+<div class="hidden mt-3" id="historyWrap">
+<div class="flex items-center justify-between">
+<p class="text-[10px] font-black text-[#6F6880]">历史花销参考</p>
+<span class="text-[8px] font-bold text-[#B2AABE]">近 6 个月 · 仅供参考</span>
+</div>
+<div class="mt-2 space-y-1.5" id="historyBars"></div>
+</div>
+<div class="mt-3 rounded-2xl bg-[#FFF3EE] px-3 py-2.5 flex gap-2 items-start">
+<span class="text-sm leading-none mt-0.5">💡</span>
+<p class="text-[10px] leading-relaxed text-[#7A5A50] font-medium" id="insight">🏠 居住是本月最大开销，共 ¥2,500，占 57%。 咖啡已超出分类预算 ¥27.89，留意一下。</p>
+</div>
+</div>
+</section>
+<section class="px-4 mt-4">
+<div class="rounded-[26px] bg-white border border-[#1A1A2E]/5 p-4 shadow-[0_16px_35px_-28px_rgba(26,26,46,0.5)]">
+<div class="flex items-start justify-between">
+<div>
+<p class="text-[9px] font-bold tracking-[0.18em] text-[#2F80ED]">最近 7 天</p>
+<h2 class="text-[17px] font-black tracking-tight mt-0.5">花销节奏</h2>
+</div>
+<div class="text-right">
+<p class="text-[9px] font-bold text-[#8B8398]">7 天合计</p>
+<p class="text-[16px] font-black tabular-nums" id="weekTotal">¥413.10</p>
+</div>
+</div>
+<div _echarts_instance_="ec_1795598370530" class="w-full h-[132px] mt-1" id="weekChart" style="user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); position: relative;"><div style="position: relative; width: 253px; height: 132px; padding: 0px; margin: 0px; border-width: 0px;"><canvas data-zr-dom-id="zr_0" height="264" style="position: absolute; left: 0px; top: 0px; width: 253px; height: 132px; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); padding: 0px; margin: 0px; border-width: 0px;" width="506"></canvas></div><div class=""></div></div>
+<div class="hidden h-[132px] mt-1 flex-col items-center justify-center text-center" id="weekEmpty">
+<div class="text-2xl">🌱</div>
+<p class="text-[11px] font-bold text-[#8B8398] mt-1">这 7 天还没有花销记录</p>
+</div>
+<a class="mt-2 flex items-center justify-between rounded-2xl bg-[#F8F3EA] px-3 py-2.5" href="bills.html">
+<span class="text-[10px] font-bold text-[#6F6880]">想按天核对？去看完整账单</span>
+<span class="text-[10px] font-black text-[#FF5B4D] flex items-center gap-0.5">去账单 <iconify-icon icon="solar:alt-arrow-right-bold" width="11"></iconify-icon></span>
+</a>
+</div>
+</section>
+<section class="px-4 mt-4">
+<div class="flex items-center justify-between mb-2 px-1">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-[#7B61FF]"></span>
+<h2 class="text-[16px] font-black tracking-tight">最近账单</h2>
+</div>
+<a class="text-[10px] font-bold text-[#8B8398] flex items-center gap-0.5" href="bills.html">查看全部 <iconify-icon icon="solar:alt-arrow-right-bold" width="11"></iconify-icon></a>
+</div>
+<div class="rounded-[26px] bg-white border border-[#1A1A2E]/5 overflow-hidden shadow-[0_16px_35px_-28px_rgba(26,26,46,0.5)]" id="recentList"><a class="flex items-center gap-3 px-4 py-3 border-b border-[#F3EDE4] last:border-0 active:bg-[#FCF8F1]" href="bills.html">
+<div class="w-10 h-10 rounded-2xl flex items-center justify-center text-[18px] shrink-0" style="background:#C98A3C1A">☕</div>
+<div class="min-w-0 flex-1">
+<p class="text-[12px] font-bold truncate">手冲咖啡豆</p>
+<p class="text-[9px] text-[#9A93A6] mt-0.5">咖啡 · 11月25日</p>
+</div>
+<p class="text-[13px] font-black tabular-nums shrink-0 text-[#1A1A2E]">-¥64.34</p>
+</a><a class="flex items-center gap-3 px-4 py-3 border-b border-[#F3EDE4] last:border-0 active:bg-[#FCF8F1]" href="bills.html">
+<div class="w-10 h-10 rounded-2xl flex items-center justify-center text-[18px] shrink-0" style="background:#2F80ED1A">🚇</div>
+<div class="min-w-0 flex-1">
+<p class="text-[12px] font-bold truncate">打车回家</p>
+<p class="text-[9px] text-[#9A93A6] mt-0.5">交通 · 11月25日</p>
+</div>
+<p class="text-[13px] font-black tabular-nums shrink-0 text-[#1A1A2E]">-¥29.70</p>
+</a><a class="flex items-center gap-3 px-4 py-3 border-b border-[#F3EDE4] last:border-0 active:bg-[#FCF8F1]" href="bills.html">
+<div class="w-10 h-10 rounded-2xl flex items-center justify-center text-[18px] shrink-0" style="background:#7B61FF1A">🛍️</div>
+<div class="min-w-0 flex-1">
+<p class="text-[12px] font-bold truncate">香薰蜡烛</p>
+<p class="text-[9px] text-[#9A93A6] mt-0.5">购物 · 11月24日</p>
+</div>
+<p class="text-[13px] font-black tabular-nums shrink-0 text-[#1A1A2E]">-¥69.05</p>
+</a><a class="flex items-center gap-3 px-4 py-3 border-b border-[#F3EDE4] last:border-0 active:bg-[#FCF8F1]" href="bills.html">
+<div class="w-10 h-10 rounded-2xl flex items-center justify-center text-[18px] shrink-0" style="background:#FF6B5A1A">🍜</div>
+<div class="min-w-0 flex-1">
+<p class="text-[12px] font-bold truncate">早餐豆浆油条</p>
+<p class="text-[9px] text-[#9A93A6] mt-0.5">餐饮 · 11月23日</p>
+</div>
+<p class="text-[13px] font-black tabular-nums shrink-0 text-[#1A1A2E]">-¥8.17</p>
+</a></div>
+</section>
+<div class="px-5 mt-4">
+<div class="rounded-2xl bg-[#1A1A2E] px-4 py-3 flex items-center gap-2.5">
+<iconify-icon class="text-[#FFC93C]" icon="solar:cloud-cross-bold" width="18"></iconify-icon>
+<p class="text-[9px] leading-relaxed text-white/70 font-medium">账单只在这台设备的浏览器里。换设备看不到，记得去设置里导出备份。</p>
+<a class="shrink-0 text-[9px] font-black text-[#FFC93C]" href="backup.html">备份</a>
+</div>
+</div>
+</main>
+<nav class="shrink-0 px-3 pb-3 pt-1 bg-[#FFF8EF]">
+<div class="grid grid-cols-5 gap-1 rounded-[24px] border border-[#1A1A2E]/10 bg-white px-2 py-2 shadow-[0_12px_30px_-16px_rgba(26,26,46,0.4)]">
+<a class="flex flex-col items-center gap-0.5 py-1.5 rounded-2xl bg-[#FFE9E3] text-[#FF5B4D]" href="home.html">
+<iconify-icon icon="solar:home-2-bold" width="20"></iconify-icon>
+<span class="text-[9px] font-black">首页</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 py-1.5 rounded-2xl text-[#9A93A6]" href="bills.html">
+<iconify-icon icon="solar:bill-list-bold" width="20"></iconify-icon>
+<span class="text-[9px] font-bold">账单</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 py-1.5 rounded-2xl text-[#9A93A6]" href="stats.html">
+<iconify-icon icon="solar:chart-2-bold" width="20"></iconify-icon>
+<span class="text-[9px] font-bold">统计</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 py-1.5 rounded-2xl text-[#9A93A6]" href="budget.html">
+<iconify-icon icon="solar:wallet-money-bold" width="20"></iconify-icon>
+<span class="text-[9px] font-bold">预算</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 py-1.5 rounded-2xl text-[#9A93A6]" href="settings.html">
+<iconify-icon icon="solar:settings-bold" width="20"></iconify-icon>
+<span class="text-[9px] font-bold">设置</span>
+</a>
+</div>
+</nav>
+</div>
+<div class="hidden absolute inset-0 z-50" id="addSheet">
+<div class="absolute inset-0 bg-[#1A1A2E]/45 backdrop-blur-[2px]" onclick="closeAdd()"></div>
+<div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] max-h-[90%] overflow-y-auto rounded-t-[32px] bg-[#FFF8EF] px-5 pt-3 pb-6 [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<div class="w-10 h-1.5 rounded-full bg-[#DED4C6] mx-auto"></div>
+<div class="mt-3 flex items-center justify-between">
+<h3 class="text-[20px] font-black">记一笔</h3>
+<button aria-label="关闭" class="w-8 h-8 rounded-full bg-[#F1E9DD] flex items-center justify-center" onclick="closeAdd()" type="button">
+<iconify-icon class="text-[#8B8398]" icon="solar:close-circle-bold" width="18"></iconify-icon>
+</button>
+</div>
+<div class="mt-3 grid grid-cols-2 gap-1.5 rounded-2xl bg-[#F1E9DD] p-1">
+<button class="h-9 rounded-xl text-[12px] font-black transition" id="typeExpense" onclick="setQuickType('expense')" type="button">支出</button>
+<button class="h-9 rounded-xl text-[12px] font-black transition" id="typeIncome" onclick="setQuickType('income')" type="button">收入</button>
+</div>
+<div class="mt-3 rounded-2xl bg-white border-2 border-[#F0E9DE] px-4 py-3 focus-within:border-[#FF5B4D] transition">
+<p class="text-[9px] font-bold text-[#8B8398]">金额</p>
+<div class="flex items-center gap-1.5">
+<span class="text-[22px] font-black text-[#1A1A2E]">¥</span>
+<input class="w-full bg-transparent text-[32px] font-black tabular-nums placeholder:text-[#D9D0C3] focus:outline-none" id="quickAmount" inputmode="decimal" min="0" placeholder="0.00" step="0.01" type="number">
+</div>
+</div>
+<div class="mt-3">
+<p class="text-[11px] font-black mb-2">选个分类</p>
+<div class="grid grid-cols-4 gap-2" id="quickCats"></div>
+</div>
+<div class="mt-3 grid grid-cols-2 gap-2">
+<div>
+<p class="text-[10px] font-bold text-[#8B8398] mb-1">日期</p>
+<input class="w-full h-11 rounded-2xl border-2 border-[#F0E9DE] bg-white px-3 text-[12px] font-bold focus:outline-none focus:border-[#FF5B4D]" id="quickDate" type="date">
+</div>
+<div>
+<p class="text-[10px] font-bold text-[#8B8398] mb-1">备注</p>
+<input class="w-full h-11 rounded-2xl border-2 border-[#F0E9DE] bg-white px-3 text-[12px] font-bold placeholder:text-[#C6BECF] focus:outline-none focus:border-[#FF5B4D]" id="quickNote" maxlength="24" placeholder="买了点啥？">
+</div>
+</div>
+<p class="hidden mt-2 text-[10px] font-bold text-[#E0443A]" id="quickError"></p>
+<button class="mt-3 w-full h-12 rounded-2xl bg-[#FF5B4D] text-white text-[14px] font-black shadow-[0_5px_0_#D9483C] active:translate-y-[2px] active:shadow-[0_3px_0_#D9483C] transition flex items-center justify-center gap-2" onclick="saveQuick()" type="button">
+<iconify-icon icon="solar:check-circle-bold" width="18"></iconify-icon>
+        记好了
+      </button>
+</div>
+</div>
+<div class="hidden absolute bottom-24 left-1/2 -translate-x-1/2 z-[60] rounded-full bg-[#1A1A2E] text-white text-[11px] font-bold px-4 py-2.5 shadow-xl" id="toast"></div>
+
+<script src="../assets/js/dlx.js"></script>
+<script src="../assets/js/pages/home.js"></script>
+<script src="../assets/js/navigation.js"></script>
+</body></html>

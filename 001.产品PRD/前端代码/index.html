@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#EFE4D5">
+  <meta name="description" content="每日账本 V1.0.1 原型总览：11 个可互相跳转的页面。">
+  <title>每日账本 · V1.0.1 原型总览</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/index.css">
+</head>
+<body>
+  <div class="index-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <div class="brand-line">
+          <span class="brand-seal" aria-hidden="true">账</span>
+          <div>
+            <p class="brand-name">每日账本</p>
+            <p class="brand-sub">DailyLedger · Prototype</p>
+          </div>
+        </div>
+
+        <p class="eyebrow">V1.0.1 · 本机账号 · 11 个页面</p>
+        <h1>每天 5 秒记一笔，<br><span>先从这里逛完整个原型。</span></h1>
+        <p class="lede">
+          这是一个按 V1.0.1 PRD 整理后的可交互原型：登录、注册、隐私锁、首页、账单、统计、设置、预算、分类、备份与账号安全都已经拆成独立页面，底部导航、头像、设置行和返回按钮都能互相跳转。
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="pages/login.html">从登录页开始体验</a>
+          <a class="button button-ghost" href="pages/login.html?demo=1">直接体验演示账号</a>
+        </div>
+
+        <ul class="hero-facts">
+          <li>11 个独立页面</li>
+          <li>本机账号与数据隔离</li>
+          <li>无需构建，直接打开</li>
+        </ul>
+      </div>
+
+      <div class="hero-preview" aria-hidden="true">
+        <div class="phone">
+          <div class="phone-top">
+            <span>11月29日 · 周六</span>
+            <b>每日账本</b>
+          </div>
+          <div class="phone-amount">
+            今日支出
+            <strong>¥128.50</strong>
+          </div>
+          <div class="phone-budget">
+            <div class="phone-budget-row">
+              <span>本月预算</span>
+              <b>已用 68%</b>
+            </div>
+            <div class="phone-bar"><span></span></div>
+          </div>
+          <div class="phone-list">
+            <div class="phone-row"><span>🍜</span><em>午餐</em><b>- ¥28.00</b></div>
+            <div class="phone-row"><span>🚇</span><em>地铁</em><b>- ¥6.00</b></div>
+            <div class="phone-row"><span>🛒</span><em>超市</em><b>- ¥94.50</b></div>
+          </div>
+          <div class="phone-nav">
+            <span>首页</span><span>账单</span><span>统计</span><span>我的</span>
+          </div>
+        </div>
+        <span class="preview-note">每个页面都能跳回这里</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="flow-card" aria-label="推荐体验路径">
+        <span class="flow-label">推荐路径</span>
+        <a class="flow-step" href="pages/login.html"><b>01</b>登录 / 注册</a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-step" href="pages/home.html"><b>02</b>首页记一笔</a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-step" href="pages/bills.html"><b>03</b>账单核对</a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-step" href="pages/stats.html"><b>04</b>统计复盘</a>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <a class="flow-step" href="pages/account.html"><b>05</b>账号与安全</a>
+      </section>
+
+      <section class="screens">
+        <div class="section-head">
+          <div>
+            <h2>全部原型页面</h2>
+            <p>按「账号 → 核心账本 → 设置与数据」分组，点击卡片直接进入；受保护页面会先校验登录会话。</p>
+          </div>
+          <span class="section-count">11 / 11 可访问</span>
+        </div>
+
+        <div class="screen-group">
+          <div class="group-head"><span>01</span>账号与启动</div>
+          <div class="screen-grid">
+            <a class="screen-card" href="pages/login.html">
+              <span class="screen-no">01</span>
+              <span class="screen-arrow" aria-hidden="true">↗</span>
+              <h3>登录</h3>
+              <p>用户名 + 密码登录，30 天保持登录；提供演示账号入口和忘记密码说明。</p>
+              <div class="screen-meta"><span class="tag">P0</span><span class="tag tag-soft">本机账号</span></div>
+            </a>
+
+            <a class="screen-card" href="pages/register.html">
+              <span class="screen-no">02</span>
+              <span class="screen-arrow" aria-hidden="true">↗</span>
+              <h3>注册本机账号</h3>
+              <p>用户名 + 密码注册，密码加盐哈希；注册成功自动登录并初始化默认分类。</p>
+              <div class="screen-meta"><span class="tag">P0</span><span class="tag tag-soft">安全</span></div>
+            </a>
+
+            <a class="screen-card" href="pages/lock.html">
+              <span class="screen-no">03</span>
+              <span class="screen-arrow" aria-hidden="true">↗</span>
+              <h3>隐私锁</h3>
+              <p>4 位 PIN 二次锁，与账号密码独立；解锁后进入首页，忘记 PIN 可回登录页。</p>
+              <div class="screen-meta"><span class="tag">P1</span><span class="tag tag-soft">隐私</span></div>
+            </a>
+
+            <a class="screen-card" href="pages/account.html">
+              <span class="screen-no">04</span>
+              <span class="screen-arrow" aria-hidden="true">↗</span>
+              <h3>账号与安全</h3>
+              <p>账号信息、会话状态、修改密码、切换 / 退出登录与注销账号。</p>
+              <div class="screen-meta"><span class="tag">P0</span><span class="tag tag-soft">账号</span></div>
+            </a>
+          </div>
+        </div>
+
+        <div class="screen-group">
+          <div class="group-head"><span>02</span>核心账本</div>
+          <div class="screen-grid">
+            <a class="screen-card" href="pages/home.html">
+              <span class="screen-no">05</span>
+              <span class="screen-arrow" aria-hidden="true">↗</span>
+              <h3>首页 / 数据看板</h3>
+              <p>今日与本月概览、预算进度、快捷记账、最近账单和分类洞察。</p>
+              <div class="screen-meta"><span class="tag">P0</span><span class="tag tag-soft">核心</span></div>
+            </a>
+
+            <a class="screen-card" href="pages/bills.html">
+              <span class="screen-no">06</span>
+              <span class="screen-arrow" aria-hidden="true">↗</span>
+              <h3>账单</h3>
+              <p>按月查看、类型 / 分类筛选、新增、编辑、删除与每日小计。</p>
+              <div class="screen-meta"><span class="tag">P0</span><span class="tag tag-soft">核心</span></div>
+            </a>
+
+            <a class="screen-card" href="pages/stats.html">
+              <span class="screen-no">07</span>
+              <span class="screen-arrow" aria-hidden="true">↗</span>
+              <h3>统计</h3>
+              <p>收支结构、分类占比与排行、趋势与环比，帮助回答「钱花在哪」。</p>
+              <div class="screen-meta"><span class="tag">P0</span><span class="tag tag-soft">复盘</span></div>
+            </a>
+          </div>
+        </div>
+
+        <div class="screen-group">
+          <div class="group-head"><span>03</span>设置与数据</div>
+          <div class="screen-grid">
+            <a class="screen-card" href="pages/settings.html">
+              <span class="screen-no">08</span>
+              <span class="screen-arrow" aria-hidden="true">↗</span>
+              <h3>设置</h3>
+              <p>账号卡片、隐私锁、每日提醒，以及预算、分类、备份和账号安全入口。</p>
+              <div class="screen-meta"><span class="tag">P0</span><span class="tag tag-soft">设置</span></div>
+            </a>
+
+            <a class="screen-card" href="pages/budget.html">
+              <span class="screen-no">09</span>
+              <span class="screen-arrow" aria-hidden="true">↗</span>
+              <h3>预算</h3>
+              <p>月度总预算与分类预算，展示已用、剩余和超支提醒。</p>
+              <div class="screen-meta"><span class="tag">P1</span><span class="tag tag-soft">复盘</span></div>
+            </a>
+
+            <a class="screen-card" href="pages/categories.html">
+              <span class="screen-no">10</span>
+              <span class="screen-arrow" aria-hidden="true">↗</span>
+              <h3>分类管理</h3>
+              <p>默认分类、图标与颜色、增删改和排序，让记账更贴近自己的习惯。</p>
+              <div class="screen-meta"><span class="tag">P0</span><span class="tag tag-soft">自定义</span></div>
+            </a>
+
+            <a class="screen-card" href="pages/backup.html">
+              <span class="screen-no">11</span>
+              <span class="screen-arrow" aria-hidden="true">↗</span>
+              <h3>备份与恢复</h3>
+              <p>JSON / CSV 导出、合并 / 覆盖导入、数据健康检查与本机存储说明。</p>
+              <div class="screen-meta"><span class="tag">P1</span><span class="tag tag-soft">数据</span></div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="notes">
+        <div class="note-card">
+          <h2>项目说明</h2>
+          <ul>
+            <li><b>页面</b>：<code>pages/</code> 下是 11 个独立页面，页面内导航已改为本地相对链接。</li>
+            <li><b>共享数据层</b>：<code>assets/js/dlx.js</code> 统一管理账号、会话、账单与演示数据。</li>
+            <li><b>页面控制器</b>：<code>assets/js/pages/</code> 每个页面一个脚本，负责本页交互。</li>
+            <li><b>原型目录</b>：任意页面左下角的「目录」按钮可跳到全部页面，快捷键 <code>Alt + N</code>。</li>
+            <li><b>页面来源</b>：由墨刀原型拆分整理；当前 <code>pages/</code> 是可运行的拆分版本。</li>
+            <li><b>依赖</b>：Tailwind / ECharts 已本地化到 <code>assets/vendor/</code>；Iconify 图标数据首次加载需要联网。</li>
+            <li><b>建议</b>：用本地静态服务器打开，确保登录状态跨页面共享；直接双击在部分浏览器可能受 <code>file://</code> 存储限制。</li>
+          </ul>
+        </div>
+
+        <div class="note-card demo-card">
+          <div>
+            <h2>演示账号</h2>
+            <p>直接点击「体验演示账号」可进入带账单数据的首页；也可以手动输入下面的账号。</p>
+            <div class="demo-account">
+              <code>xiaolin</code>
+              <code>123456</code>
+            </div>
+          </div>
+          <div class="demo-actions">
+            <a class="button button-primary button-small" href="pages/login.html">打开登录页</a>
+            <button class="button button-ghost button-small" type="button" data-reset-demo>重置演示数据</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="index-footer">
+      <span>每日账本 · V1.0.1 · 本机优先 / 无云同步</span>
+      <span>账号与账单仅保存在浏览器 localStorage</span>
+    </footer>
+  </div>
+
+  <script src="assets/js/index.js"></script>
+</body>
+</html>

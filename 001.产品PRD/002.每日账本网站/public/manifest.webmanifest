@@ -1,0 +1,19 @@
+{
+  "name": "每日账本",
+  "short_name": "每日账本",
+  "description": "每天 5 秒记一笔的极简收支记录工具。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F9F4",
+  "theme_color": "#3C6B56",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

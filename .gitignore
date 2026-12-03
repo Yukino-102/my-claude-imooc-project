@@ -1,0 +1,17 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# Local Claude Code settings
+**/.claude/settings.local.json
+
+# Debug artifacts
+001.产品PRD/002.每日账本网站/debug.html
+001.产品PRD/002.每日账本网站/dom.txt
+001.产品PRD/002.每日账本网站/shot-mobile.png
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log

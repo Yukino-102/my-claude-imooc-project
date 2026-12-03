@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(timeout 30 npm ping)",
+      "Bash(npm config *)",
+      "Bash(mkdir -p \"c:/Users/11217/Desktop/claude my product/002.每日账本网站/public\" \"c:/Users/11217/Desktop/claude my product/002.每日账本网站/src/screens\" \"c:/Users/11217/Desktop/claude my product/002.每日账本网站/src/components\" && echo ok)",
+      "Bash(npm install *)",
+      "Bash(npx tsc *)",
+      "Read(//c/Program Files \\\\\\(x86\\\\\\)/Microsoft/Edge/Application/**)",
+      "Read(//c/Program Files/Microsoft/Edge/Application/**)",
+      "Bash(python -c \"import struct; d=open\\('shot-mobile.png','rb'\\).read\\(24\\); print\\('PNG size:', struct.unpack\\('>II', d[16:24]\\)\\)\")"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\11217\\Desktop\\claude my product\\002.每日账本网站"
+    ]
+  }
+}

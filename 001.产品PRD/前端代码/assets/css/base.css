@@ -1,0 +1,237 @@
+/* 每日账本 V1.0.1 原型 · 全局基础样式
+   Tailwind 负责页面主体视觉；这里只放页面外壳与原型导航。 */
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+html {
+  --uiWidth: 100% !important;
+  --uiHeight: 100% !important;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body.proto-nav-open {
+  overflow: hidden;
+}
+
+/* ---------- 原型页面目录 ---------- */
+
+.proto-nav-toggle {
+  position: fixed;
+  left: max(10px, calc(50vw - 252px));
+  bottom: 92px;
+  z-index: 2147483000;
+  width: 46px;
+  height: 46px;
+  border: 2px solid #ffc93c;
+  border-radius: 15px;
+  background: #1a1a2e;
+  color: #ffc93c;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  font: 900 9px/1 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: 0.04em;
+  box-shadow: 0 8px 20px rgba(26, 26, 46, 0.28);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.proto-nav-toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 11px 24px rgba(26, 26, 46, 0.34);
+}
+
+.proto-nav-toggle:active {
+  transform: translateY(0);
+}
+
+.proto-nav-toggle-glyph {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.proto-nav-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483001;
+  display: none;
+}
+
+.proto-nav-layer.is-open {
+  display: block;
+}
+
+.proto-nav-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(26, 26, 46, 0.46);
+  backdrop-filter: blur(2px);
+}
+
+.proto-nav-panel {
+  position: relative;
+  width: min(330px, 86vw);
+  height: 100%;
+  overflow-y: auto;
+  padding: 22px 18px calc(24px + env(safe-area-inset-bottom));
+  background: #fff8ef;
+  border-right: 1px solid rgba(26, 26, 46, 0.08);
+  box-shadow: 18px 0 50px rgba(26, 26, 46, 0.22);
+  animation: proto-nav-in 0.2s ease;
+}
+
+@keyframes proto-nav-in {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.proto-nav-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(26, 26, 46, 0.08);
+}
+
+.proto-nav-eyebrow {
+  margin: 0;
+  color: #ff5b4d;
+  font: 800 9px/1.4 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.proto-nav-title {
+  margin: 4px 0 0;
+  color: #1a1a2e;
+  font: 900 20px/1.2 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.proto-nav-close {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 10px;
+  background: #f2ebe0;
+  color: #6f6880;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.proto-nav-close:hover {
+  background: #ebe1d2;
+}
+
+.proto-nav-home {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 14px 0 18px;
+  padding: 12px 13px;
+  border: 2px solid #1a1a2e;
+  border-radius: 14px;
+  background: #fff;
+  color: #1a1a2e;
+  font: 800 12px/1.3 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  text-decoration: none;
+}
+
+.proto-nav-home:hover {
+  background: #ffc93c;
+}
+
+.proto-nav-group {
+  margin-top: 18px;
+}
+
+.proto-nav-group-label {
+  margin: 0 0 7px 4px;
+  color: #8b8398;
+  font: 800 9px/1.4 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: 0.12em;
+}
+
+.proto-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.proto-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  color: #3f3a4c;
+  font: 700 12px/1.25 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  text-decoration: none;
+}
+
+.proto-nav-link:hover {
+  background: #f4ecdf;
+}
+
+.proto-nav-link.is-current {
+  background: #ffe9e3;
+  color: #d9483c;
+}
+
+.proto-nav-index {
+  flex: 0 0 auto;
+  width: 22px;
+  color: #b2aabe;
+  font: 800 9px/1 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: 0.06em;
+}
+
+.proto-nav-link.is-current .proto-nav-index {
+  color: #ff5b4d;
+}
+
+.proto-nav-note {
+  margin: 22px 2px 0;
+  padding-top: 15px;
+  border-top: 1px dashed rgba(26, 26, 46, 0.12);
+  color: #8b8398;
+  font: 600 10px/1.7 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+@media (max-width: 370px) {
+  .proto-nav-toggle {
+    left: 8px;
+    bottom: 88px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media print {
+  .proto-nav-toggle,
+  .proto-nav-layer {
+    display: none !important;
+  }
+}

@@ -1,0 +1,151 @@
+<!-- 每日账本 V1.0.1 原型 · 每日账本 · 账单 -->
+<!DOCTYPE html><html class="w-full h-full overflow-hidden" lang="zh-CN"><head>
+
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>每日账本 · 账单</title>
+<script src="../assets/vendor/tailwindcss.js"></script>
+<script src="../assets/vendor/iconify-icon.min.js"></script>
+<link rel="stylesheet" href="../assets/css/base.css">
+</head>
+<body data-page="bills" class="w-full h-full m-0 overflow-hidden flex items-center justify-center bg-[#EFE4D5] font-sans antialiased text-[#1A1A2E]">
+<div class="relative w-full h-full max-w-[393px] max-h-[852px] bg-[#FFF8EF] overflow-hidden flex flex-col" id="app">
+<main class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden pb-6">
+<header class="px-4 pt-6 pb-1">
+<div class="flex items-start justify-between">
+<div>
+<p class="text-[9px] font-bold tracking-[0.18em] text-[#7B61FF]">流水账 · 按天核对</p>
+<h1 class="text-[26px] font-black tracking-tight mt-0.5">账单</h1>
+</div>
+<div class="text-right">
+<p class="text-[9px] font-bold text-[#8B8398]">当前账号</p>
+<p class="text-[12px] font-black mt-0.5" id="userLabel">小林</p>
+</div>
+</div>
+<div class="mt-3 flex items-center justify-between rounded-[22px] bg-white border border-[#1A1A2E]/5 px-2 py-2 shadow-[0_12px_25px_-22px_rgba(26,26,46,0.45)]">
+<button aria-label="上一个月" class="w-9 h-9 rounded-xl bg-[#F5EFE5] flex items-center justify-center active:scale-95 transition" id="prevBtn" onclick="shiftMonth(-1)" type="button">
+<iconify-icon icon="solar:alt-arrow-left-bold" width="16"></iconify-icon>
+</button>
+<label class="relative text-center cursor-pointer px-3 py-1 rounded-xl active:bg-[#F7F1E7]">
+<span class="text-[15px] font-black tabular-nums flex items-center justify-center gap-1" id="monthText">2026年11月
+              <iconify-icon class="text-[#9A93A6]" icon="solar:alt-arrow-down-bold" width="12"></iconify-icon>
+</span>
+<span class="block text-[9px] font-bold text-[#8B8398] mt-0.5" id="monthHint">本月 · 共 0 笔</span>
+<input aria-label="选择查看月份" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" id="monthPicker" onchange="jumpMonth(this.value)" type="month">
+</label>
+<button aria-label="下一个月" class="w-9 h-9 rounded-xl bg-[#F5EFE5] flex items-center justify-center active:scale-95 transition disabled:opacity-30" id="nextBtn" onclick="shiftMonth(1)" type="button">
+<iconify-icon icon="solar:alt-arrow-right-bold" width="16"></iconify-icon>
+</button>
+</div>
+<div class="mt-3 grid grid-cols-3 gap-2">
+<div class="rounded-2xl bg-[#FFE9E3] px-3 py-2.5">
+<p class="text-[9px] font-bold text-[#B4574A]">支出</p>
+<p class="text-[15px] font-black tabular-nums mt-0.5 text-[#E0443A]" id="sumExp">¥0</p>
+</div>
+<div class="rounded-2xl bg-[#EAFBF5] px-3 py-2.5">
+<p class="text-[9px] font-bold text-[#3C8878]">收入</p>
+<p class="text-[15px] font-black tabular-nums mt-0.5 text-[#0E8A72]" id="sumInc">¥0</p>
+</div>
+<div class="rounded-2xl bg-[#EFEEFF] px-3 py-2.5">
+<p class="text-[9px] font-bold text-[#6D63A8]">结余</p>
+<p class="text-[15px] font-black tabular-nums mt-0.5 text-[#5B4ED6]" id="sumBal">¥0</p>
+</div>
+</div>
+<div class="mt-3 flex items-center justify-between gap-2">
+<div class="flex gap-1 rounded-xl bg-[#F1E9DD] p-1 shrink-0">
+<button class="px-3 h-8 rounded-lg text-[11px] font-black" id="fAll" onclick="setFilterType('all')" type="button">全部</button>
+<button class="px-3 h-8 rounded-lg text-[11px] font-bold" id="fExp" onclick="setFilterType('expense')" type="button">支出</button>
+<button class="px-3 h-8 rounded-lg text-[11px] font-bold" id="fInc" onclick="setFilterType('income')" type="button">收入</button>
+</div>
+<p class="text-[9px] font-bold text-[#B2AABE]">点账单可编辑 / 删除</p>
+</div>
+<div class="mt-2 flex gap-1.5 overflow-x-auto [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden pb-1" id="catChips"></div>
+</header>
+<section class="px-4 mt-3">
+<div class="space-y-3" id="billList"></div>
+<p class="hidden text-center text-[9px] font-bold text-[#B2AABE] mt-4" id="listFooter"></p>
+</section>
+<div class="px-5 mt-5">
+<div class="rounded-2xl border border-dashed border-[#DED3C4] bg-[#FBF5EB] px-4 py-3 flex gap-2.5">
+<iconify-icon class="text-[#8B8398] shrink-0" icon="solar:info-circle-bold" width="17"></iconify-icon>
+<p class="text-[9px] leading-relaxed text-[#7A7285] font-medium">每天的小计会自动汇总，方便和外卖、地铁、购物平台逐笔核对。修改后所有页面同步更新。</p>
+</div>
+</div>
+</main>
+<button class="absolute right-4 bottom-[96px] z-30 w-14 h-14 rounded-full bg-[#FF5B4D] text-white shadow-[0_12px_26px_-6px_rgba(255,91,77,0.75)] flex flex-col items-center justify-center active:scale-95 transition" onclick="openAdd()" type="button">
+<iconify-icon icon="solar:add-circle-bold" width="22"></iconify-icon>
+<span class="text-[8px] font-black leading-none mt-0.5">记一笔</span>
+</button>
+<nav class="shrink-0 px-3 pb-3 pt-1 bg-[#FFF8EF]">
+<div class="grid grid-cols-5 gap-1 rounded-[24px] border border-[#1A1A2E]/10 bg-white px-2 py-2 shadow-[0_12px_30px_-16px_rgba(26,26,46,0.4)]">
+<a class="flex flex-col items-center gap-0.5 py-1.5 rounded-2xl text-[#9A93A6]" href="home.html">
+<iconify-icon icon="solar:home-2-bold" width="20"></iconify-icon>
+<span class="text-[9px] font-bold">首页</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 py-1.5 rounded-2xl bg-[#FFE9E3] text-[#FF5B4D]" href="bills.html">
+<iconify-icon icon="solar:bill-list-bold" width="20"></iconify-icon>
+<span class="text-[9px] font-black">账单</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 py-1.5 rounded-2xl text-[#9A93A6]" href="stats.html">
+<iconify-icon icon="solar:chart-2-bold" width="20"></iconify-icon>
+<span class="text-[9px] font-bold">统计</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 py-1.5 rounded-2xl text-[#9A93A6]" href="budget.html">
+<iconify-icon icon="solar:wallet-money-bold" width="20"></iconify-icon>
+<span class="text-[9px] font-bold">预算</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 py-1.5 rounded-2xl text-[#9A93A6]" href="settings.html">
+<iconify-icon icon="solar:settings-bold" width="20"></iconify-icon>
+<span class="text-[9px] font-bold">设置</span>
+</a>
+</div>
+</nav>
+</div>
+<div class="hidden absolute inset-0 z-50" id="editSheet">
+<div class="absolute inset-0 bg-[#1A1A2E]/45 backdrop-blur-[2px]" onclick="closeSheet()"></div>
+<div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] max-h-[92%] overflow-y-auto rounded-t-[32px] bg-[#FFF8EF] px-5 pt-3 pb-6 [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<div class="w-10 h-1.5 rounded-full bg-[#DED4C6] mx-auto"></div>
+<div class="mt-3 flex items-center justify-between">
+<h3 class="text-[20px] font-black" id="sheetTitle">记一笔</h3>
+<button aria-label="关闭" class="w-8 h-8 rounded-full bg-[#F1E9DD] flex items-center justify-center" onclick="closeSheet()" type="button">
+<iconify-icon class="text-[#8B8398]" icon="solar:close-circle-bold" width="18"></iconify-icon>
+</button>
+</div>
+<div class="mt-3 grid grid-cols-2 gap-1.5 rounded-2xl bg-[#F1E9DD] p-1">
+<button class="h-9 rounded-xl text-[12px] font-black" id="sheetTypeExpense" onclick="setSheetType('expense')" type="button">支出</button>
+<button class="h-9 rounded-xl text-[12px] font-black" id="sheetTypeIncome" onclick="setSheetType('income')" type="button">收入</button>
+</div>
+<div class="mt-3 rounded-2xl bg-white border-2 border-[#F0E9DE] px-4 py-3 focus-within:border-[#FF5B4D] transition">
+<p class="text-[9px] font-bold text-[#8B8398]">金额</p>
+<div class="flex items-center gap-1.5">
+<span class="text-[22px] font-black">¥</span>
+<input class="w-full bg-transparent text-[32px] font-black tabular-nums placeholder:text-[#D9D0C3] focus:outline-none" id="editAmount" inputmode="decimal" min="0" placeholder="0.00" step="0.01" type="number">
+</div>
+</div>
+<div class="mt-3">
+<p class="text-[11px] font-black mb-2">分类</p>
+<div class="grid grid-cols-4 gap-2" id="editCats"></div>
+</div>
+<div class="mt-3 grid grid-cols-2 gap-2">
+<div>
+<p class="text-[10px] font-bold text-[#8B8398] mb-1">日期</p>
+<input class="w-full h-11 rounded-2xl border-2 border-[#F0E9DE] bg-white px-3 text-[12px] font-bold focus:outline-none focus:border-[#FF5B4D]" id="editDate" type="date">
+</div>
+<div>
+<p class="text-[10px] font-bold text-[#8B8398] mb-1">备注</p>
+<input class="w-full h-11 rounded-2xl border-2 border-[#F0E9DE] bg-white px-3 text-[12px] font-bold placeholder:text-[#C6BECF] focus:outline-none focus:border-[#FF5B4D]" id="editNote" maxlength="24" placeholder="买了点啥？">
+</div>
+</div>
+<p class="hidden mt-2 text-[10px] font-bold text-[#E0443A]" id="editError"></p>
+<button class="mt-3 w-full h-12 rounded-2xl bg-[#1A1A2E] text-white text-[14px] font-black shadow-[0_5px_0_#0E0E1A] active:translate-y-[2px] active:shadow-[0_3px_0_#0E0E1A] transition" id="saveBtn" onclick="saveSheet()" type="button">记好了</button>
+<button class="hidden mt-2 w-full h-11 rounded-2xl border-2 border-[#FFC9C2] bg-[#FFF4F2] text-[#E0443A] text-[12px] font-black" id="deleteBtn" onclick="deleteSheet()" type="button">删除这笔账单</button>
+</div>
+</div>
+<div class="hidden absolute bottom-24 left-1/2 -translate-x-1/2 z-[60] rounded-full bg-[#1A1A2E] text-white text-[11px] font-bold px-4 py-2.5 shadow-xl" id="toast"></div>
+
+
+
+<script src="../assets/js/dlx.js"></script>
+<script src="../assets/js/pages/bills.js"></script>
+<script src="../assets/js/navigation.js"></script>
+</body></html>

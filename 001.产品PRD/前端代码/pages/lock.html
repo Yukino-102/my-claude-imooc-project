@@ -1,0 +1,76 @@
+<!-- 每日账本 V1.0.1 原型 · 每日账本 · 隐私锁 -->
+<!DOCTYPE html><html class="w-full h-full overflow-hidden" lang="zh-CN"><head>
+
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>每日账本 · 隐私锁</title>
+<script src="../assets/vendor/tailwindcss.js"></script>
+<script src="../assets/vendor/iconify-icon.min.js"></script>
+<link rel="stylesheet" href="../assets/css/base.css">
+</head>
+<body data-page="lock" class="w-full h-full m-0 overflow-hidden flex items-center justify-center bg-[#1A1A2E] font-sans antialiased text-[#1A1A2E]">
+<div class="relative w-full h-full max-w-[393px] max-h-[852px] bg-[#FFF8EF] overflow-hidden flex flex-col" id="app">
+<div class="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-[#FF5B4D]/12"></div>
+<div class="absolute -left-10 top-40 w-28 h-28 rounded-full bg-[#FFC93C]/15"></div>
+<header class="relative px-5 pt-7 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-xl bg-[#1A1A2E] text-[#FFC93C] flex items-center justify-center">
+<iconify-icon icon="solar:notebook-bookmark-bold" width="17"></iconify-icon>
+</div>
+<div>
+<p class="text-[12px] font-black leading-none">每日账本</p>
+<p class="text-[8px] font-bold text-[#9A93A6] mt-0.5">本机优先</p>
+</div>
+</div>
+<span class="rounded-full bg-[#EFEEFF] px-2.5 py-1 text-[8px] font-black text-[#5B4ED6] flex items-center gap-1">
+<iconify-icon icon="solar:shield-keyhole-bold" width="11"></iconify-icon>
+        隐私锁
+      </span>
+</header>
+<main class="relative flex-1 min-h-0 flex flex-col px-5 pt-4 pb-4">
+<div class="flex flex-col items-center text-center">
+<div class="w-[68px] h-[68px] rounded-[24px] bg-[#FF5B4D] text-white flex items-center justify-center text-[26px] font-black shadow-[0_10px_24px_-8px_rgba(255,91,77,0.7)]">
+<span id="avatarChar">林</span>
+</div>
+<p class="text-[10px] font-bold text-[#9A93A6] mt-3">欢迎回来</p>
+<h1 class="text-[22px] font-black tracking-tight mt-0.5" id="welcome">小林，解锁账本</h1>
+<p class="text-[10px] text-[#8B8398] mt-1">输入 4 位 PIN，继续看你的钱去哪了。</p>
+</div>
+<div class="mt-4 mx-auto flex items-center gap-3" id="dotRow">
+<span class="w-3.5 h-3.5 rounded-full border-2 border-[#DED3C4] bg-transparent transition" data-dot=""></span>
+<span class="w-3.5 h-3.5 rounded-full border-2 border-[#DED3C4] bg-transparent transition" data-dot=""></span>
+<span class="w-3.5 h-3.5 rounded-full border-2 border-[#DED3C4] bg-transparent transition" data-dot=""></span>
+<span class="w-3.5 h-3.5 rounded-full border-2 border-[#DED3C4] bg-transparent transition" data-dot=""></span>
+</div>
+<p aria-live="polite" class="h-5 text-center text-[10px] font-bold text-[#E0443A] mt-2" id="errorMsg"></p>
+<div class="mt-auto">
+<div class="grid grid-cols-3 gap-x-4 gap-y-3 max-w-[280px] mx-auto">
+<button class="w-[68px] h-[60px] mx-auto rounded-[22px] bg-[#F6F0E7] text-[21px] font-black text-[#1A1A2E] flex items-center justify-center active:scale-95 active:bg-[#EDE2D4] transition" onclick="press('1')" type="button">1</button>
+<button class="w-[68px] h-[60px] mx-auto rounded-[22px] bg-[#F6F0E7] text-[21px] font-black text-[#1A1A2E] flex items-center justify-center active:scale-95 active:bg-[#EDE2D4] transition" onclick="press('2')" type="button">2</button>
+<button class="w-[68px] h-[60px] mx-auto rounded-[22px] bg-[#F6F0E7] text-[21px] font-black text-[#1A1A2E] flex items-center justify-center active:scale-95 active:bg-[#EDE2D4] transition" onclick="press('3')" type="button">3</button>
+<button class="w-[68px] h-[60px] mx-auto rounded-[22px] bg-[#F6F0E7] text-[21px] font-black text-[#1A1A2E] flex items-center justify-center active:scale-95 active:bg-[#EDE2D4] transition" onclick="press('4')" type="button">4</button>
+<button class="w-[68px] h-[60px] mx-auto rounded-[22px] bg-[#F6F0E7] text-[21px] font-black text-[#1A1A2E] flex items-center justify-center active:scale-95 active:bg-[#EDE2D4] transition" onclick="press('5')" type="button">5</button>
+<button class="w-[68px] h-[60px] mx-auto rounded-[22px] bg-[#F6F0E7] text-[21px] font-black text-[#1A1A2E] flex items-center justify-center active:scale-95 active:bg-[#EDE2D4] transition" onclick="press('6')" type="button">6</button>
+<button class="w-[68px] h-[60px] mx-auto rounded-[22px] bg-[#F6F0E7] text-[21px] font-black text-[#1A1A2E] flex items-center justify-center active:scale-95 active:bg-[#EDE2D4] transition" onclick="press('7')" type="button">7</button>
+<button class="w-[68px] h-[60px] mx-auto rounded-[22px] bg-[#F6F0E7] text-[21px] font-black text-[#1A1A2E] flex items-center justify-center active:scale-95 active:bg-[#EDE2D4] transition" onclick="press('8')" type="button">8</button>
+<button class="w-[68px] h-[60px] mx-auto rounded-[22px] bg-[#F6F0E7] text-[21px] font-black text-[#1A1A2E] flex items-center justify-center active:scale-95 active:bg-[#EDE2D4] transition" onclick="press('9')" type="button">9</button>
+<button class="flex flex-col items-center justify-center text-[8px] font-black text-[#8B8398] leading-tight active:scale-95 transition" onclick="forgot()" type="button">忘记<br>PIN</button>
+<button class="w-[68px] h-[60px] mx-auto rounded-[22px] bg-[#F6F0E7] text-[21px] font-black text-[#1A1A2E] flex items-center justify-center active:scale-95 active:bg-[#EDE2D4] transition" onclick="press('0')" type="button">0</button>
+<button aria-label="删除一位" class="w-[68px] h-[60px] mx-auto rounded-[22px] bg-[#F6F0E7] flex items-center justify-center active:scale-95 transition" onclick="del()" type="button">
+<iconify-icon class="text-[#6F6880]" icon="solar:backspace-bold" width="21"></iconify-icon>
+</button>
+</div>
+<div class="mt-4 text-center">
+<button class="text-[10px] font-bold text-[#FF5B4D] underline decoration-2 underline-offset-2" onclick="forgot()" type="button">忘记 PIN？用账号密码重新登录</button>
+<p class="text-[8px] font-bold text-[#B2AABE] mt-2">PIN 只在本机校验，不会上传</p>
+</div>
+</div>
+</main>
+</div>
+
+
+
+<script src="../assets/js/dlx.js"></script>
+<script src="../assets/js/pages/lock.js"></script>
+<script src="../assets/js/navigation.js"></script>
+</body></html>

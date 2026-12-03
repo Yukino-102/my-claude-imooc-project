@@ -1,0 +1,217 @@
+<!-- 每日账本 V1.0.1 原型 · 每日账本 · 预算 -->
+<!DOCTYPE html><html class="w-full h-full overflow-hidden" lang="zh-CN"><head>
+
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>每日账本 · 预算</title>
+<script src="../assets/vendor/tailwindcss.js"></script>
+<script src="../assets/vendor/iconify-icon.min.js"></script>
+<link rel="stylesheet" href="../assets/css/base.css">
+</head>
+<body data-page="budget" class="w-full h-full m-0 overflow-hidden flex items-center justify-center bg-[#EFE4D5] font-sans antialiased text-[#1A1A2E]">
+<div class="relative w-full h-full max-w-[393px] max-h-[852px] bg-[#FFF8EF] overflow-hidden flex flex-col" id="app">
+<main class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden pb-6">
+<header class="px-4 pt-6 pb-1">
+<div class="flex items-start justify-between">
+<div>
+<p class="text-[9px] font-bold tracking-[0.18em] text-[#C98A3C]">预算守门员 · 本月</p>
+<h1 class="text-[26px] font-black tracking-tight mt-0.5">预算</h1>
+</div>
+<div class="rounded-2xl bg-[#FFF1D6] px-3 py-2 text-right">
+<p class="text-[9px] font-bold text-[#9A6B00]">今天还能花</p>
+<p class="text-[13px] font-black text-[#9A6B00] mt-0.5 tabular-nums" id="todayLeft">--</p>
+</div>
+</div>
+<p class="text-[10px] text-[#8B8398] mt-1">给花钱设个软边界，超了也不慌，及时调整就好。</p>
+</header>
+<section class="px-4 mt-3">
+<div class="relative overflow-hidden rounded-[28px] bg-[#1A1A2E] p-5 text-white shadow-[0_20px_40px_-24px_rgba(26,26,46,0.85)]">
+<div class="absolute -right-8 -top-10 w-32 h-32 rounded-full bg-[#1DC9A0]/20"></div>
+<div class="absolute right-6 bottom-2 w-2 h-2 rounded-full bg-[#FFC93C]"></div>
+<div class="absolute right-14 bottom-8 w-1.5 h-1.5 rounded-full bg-[#FF5B4D]"></div>
+<div class="relative">
+<div class="flex items-start justify-between">
+<div>
+<p class="text-[9px] font-bold tracking-[0.16em] text-white/45">本月预算进度</p>
+<h2 class="text-[20px] font-black mt-0.5" id="monthTitle">11月，花得有数</h2>
+</div>
+<button class="rounded-full bg-white/10 px-3 py-1.5 text-[10px] font-bold text-white flex items-center gap-1 active:scale-95 transition" onclick="openTotal()" type="button">
+<iconify-icon icon="solar:pen-bold" width="11"></iconify-icon>
+                调整
+              </button>
+</div>
+<div class="mt-4 flex items-center gap-4">
+<div class="relative w-[112px] h-[112px] shrink-0">
+<svg class="rotate-[-90deg]" height="112" viewBox="0 0 120 120" width="112">
+<circle cx="60" cy="60" fill="none" r="50" stroke="rgba(255,255,255,0.12)" stroke-width="10"></circle>
+<circle class="transition-all duration-700" cx="60" cy="60" fill="none" id="ring" r="50" stroke="#1DC9A0" stroke-dasharray="314.16" stroke-dashoffset="314.16" stroke-linecap="round" stroke-width="10"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<p class="text-[22px] font-black leading-none tabular-nums" id="ringPct">0%</p>
+<p class="text-[8px] font-bold text-white/45 mt-1">预算已用</p>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-[8px] font-bold text-white/45">本月已花</p>
+<p class="text-[26px] font-black tabular-nums leading-tight mt-0.5" id="usedVal">¥0</p>
+<div class="mt-2 grid grid-cols-2 gap-2">
+<div class="rounded-xl bg-white/[0.07] px-2 py-1.5">
+<p class="text-[7px] font-bold text-white/45">总预算</p>
+<p class="text-[11px] font-black mt-0.5 tabular-nums" id="totalVal">未设置</p>
+</div>
+<div class="rounded-xl bg-white/[0.07] px-2 py-1.5">
+<p class="text-[7px] font-bold text-white/45">剩余</p>
+<p class="text-[11px] font-black mt-0.5 tabular-nums" id="leftVal">未设置</p>
+</div>
+</div>
+<p class="text-[9px] font-bold text-[#7DE3C9] mt-2" id="dailyHint">设置预算后，帮你算每天可花额度</p>
+</div>
+</div>
+<div class="hidden mt-3 rounded-2xl bg-white/[0.07] px-3 py-2.5 flex items-center gap-2" id="noBudgetTip">
+<span class="text-base">🎯</span>
+<p class="text-[9px] leading-relaxed text-white/65 font-medium flex-1">还没有总预算，先定一个不肉疼的数字吧。</p>
+<button class="shrink-0 text-[9px] font-black text-[#FFC93C]" onclick="openTotal()" type="button">去设置</button>
+</div>
+</div>
+</div>
+</section>
+<section class="px-4 mt-3">
+<div class="hidden rounded-[20px] bg-[#FFE9E3] border border-[#FF5B4D]/20 px-4 py-3" id="overBanner">
+<div class="flex gap-2.5">
+<div class="w-8 h-8 shrink-0 rounded-xl bg-[#FF5B4D] text-white flex items-center justify-center">
+<iconify-icon icon="solar:danger-triangle-bold" width="17"></iconify-icon>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-[11px] font-black text-[#C43B2F]">预算响警报啦</p>
+<p class="text-[10px] leading-relaxed text-[#A45045] mt-0.5 font-medium" id="overText">本月支出已经超出预算。</p>
+</div>
+<button class="shrink-0 self-center text-[9px] font-black text-[#C43B2F] bg-white px-2.5 py-1.5 rounded-full" onclick="openTotal()" type="button">去调整</button>
+</div>
+</div>
+</section>
+<section class="px-4 mt-4">
+<div class="flex items-center justify-between mb-2 px-1">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-[#1DC9A0]"></span>
+<h2 class="text-[16px] font-black tracking-tight">分类预算</h2>
+</div>
+<button class="text-[10px] font-black text-[#0E8A72] flex items-center gap-0.5" onclick="openAddCat()" type="button">
+<iconify-icon icon="solar:add-circle-bold" width="13"></iconify-icon>
+            添加分类
+          </button>
+</div>
+<div class="rounded-[26px] bg-white border border-[#1A1A2E]/5 overflow-hidden shadow-[0_16px_35px_-30px_rgba(26,26,46,0.45)]" id="catBudgetList"></div>
+<div class="hidden rounded-[26px] border-2 border-dashed border-[#EADFD2] bg-[#FCF7EF] px-5 py-8 text-center" id="catBudgetEmpty">
+<div class="text-3xl">🪣</div>
+<p class="text-[13px] font-black mt-2">还没有分类预算</p>
+<p class="text-[10px] text-[#8B8398] mt-1">给餐饮、购物这些大项单独设个上限，更好守。</p>
+<button class="mt-3 px-4 h-9 rounded-full bg-[#1DC9A0] text-white text-[11px] font-black" onclick="openAddCat()" type="button">设置分类预算</button>
+</div>
+</section>
+<section class="px-4 mt-4">
+<div class="rounded-[24px] bg-[#F2EEFF] border border-[#7B61FF]/10 p-4">
+<div class="flex items-start gap-2.5">
+<div class="w-9 h-9 rounded-2xl bg-[#7B61FF] text-white flex items-center justify-center shrink-0">
+<iconify-icon icon="solar:lightbulb-bolt-bold" width="19"></iconify-icon>
+</div>
+<div>
+<p class="text-[12px] font-black text-[#4E4386]">预算小贴士</p>
+<p class="text-[10px] leading-relaxed text-[#6D63A8] mt-1 font-medium">先把「必须花」的房租、交通留出来，再给「想要花」的咖啡和娱乐定额度。超支不是失败，是提醒你重新分配。</p>
+</div>
+</div>
+<div class="mt-3 grid grid-cols-3 gap-1.5">
+<div class="rounded-xl bg-white/70 px-2 py-1.5 text-center">
+<p class="text-[8px] font-bold text-[#8B809C]">已设分类</p>
+<p class="text-[12px] font-black text-[#4E4386] mt-0.5" id="catCount">0 个</p>
+</div>
+<div class="rounded-xl bg-white/70 px-2 py-1.5 text-center">
+<p class="text-[8px] font-bold text-[#8B809C]">超支分类</p>
+<p class="text-[12px] font-black text-[#4E4386] mt-0.5" id="overCount">0 个</p>
+</div>
+<div class="rounded-xl bg-white/70 px-2 py-1.5 text-center">
+<p class="text-[8px] font-bold text-[#8B809C]">剩余天数</p>
+<p class="text-[12px] font-black text-[#4E4386] mt-0.5" id="daysLeft">0 天</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<nav class="shrink-0 px-3 pb-3 pt-1 bg-[#FFF8EF]">
+<div class="grid grid-cols-5 gap-1 rounded-[24px] border border-[#1A1A2E]/10 bg-white px-2 py-2 shadow-[0_12px_30px_-16px_rgba(26,26,46,0.4)]">
+<a class="flex flex-col items-center gap-0.5 py-1.5 rounded-2xl text-[#9A93A6]" href="home.html">
+<iconify-icon icon="solar:home-2-bold" width="20"></iconify-icon>
+<span class="text-[9px] font-bold">首页</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 py-1.5 rounded-2xl text-[#9A93A6]" href="bills.html">
+<iconify-icon icon="solar:bill-list-bold" width="20"></iconify-icon>
+<span class="text-[9px] font-bold">账单</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 py-1.5 rounded-2xl text-[#9A93A6]" href="stats.html">
+<iconify-icon icon="solar:chart-2-bold" width="20"></iconify-icon>
+<span class="text-[9px] font-bold">统计</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 py-1.5 rounded-2xl bg-[#FFE9E3] text-[#FF5B4D]" href="budget.html">
+<iconify-icon icon="solar:wallet-money-bold" width="20"></iconify-icon>
+<span class="text-[9px] font-black">预算</span>
+</a>
+<a class="flex flex-col items-center gap-0.5 py-1.5 rounded-2xl text-[#9A93A6]" href="settings.html">
+<iconify-icon icon="solar:settings-bold" width="20"></iconify-icon>
+<span class="text-[9px] font-bold">设置</span>
+</a>
+</div>
+</nav>
+</div>
+<div class="hidden absolute inset-0 z-50" id="totalSheet">
+<div class="absolute inset-0 bg-[#1A1A2E]/45 backdrop-blur-[2px]" onclick="hide('totalSheet')"></div>
+<div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] rounded-t-[30px] bg-[#FFF8EF] px-5 pt-3 pb-7">
+<div class="w-10 h-1.5 rounded-full bg-[#DED4C6] mx-auto"></div>
+<h3 class="text-[19px] font-black mt-3">本月总预算</h3>
+<p class="text-[10px] text-[#8B8398] mt-1">一个让你不紧张、又能守住钱的数字。</p>
+<div class="mt-4 rounded-2xl bg-white border-2 border-[#F0E9DE] px-4 py-3 focus-within:border-[#1DC9A0] transition">
+<p class="text-[9px] font-bold text-[#8B8398]">总预算金额</p>
+<div class="flex items-center gap-1.5">
+<span class="text-[22px] font-black">¥</span>
+<input class="w-full bg-transparent text-[30px] font-black tabular-nums placeholder:text-[#D9D0C3] focus:outline-none" id="totalInput" inputmode="decimal" min="0" placeholder="0" step="100" type="number">
+</div>
+</div>
+<div class="mt-2 flex gap-1.5">
+<button class="flex-1 h-8 rounded-xl bg-[#F3EDE4] text-[10px] font-black text-[#6F6880]" onclick="setTotalPreset(3000)" type="button">¥3,000</button>
+<button class="flex-1 h-8 rounded-xl bg-[#F3EDE4] text-[10px] font-black text-[#6F6880]" onclick="setTotalPreset(5000)" type="button">¥5,000</button>
+<button class="flex-1 h-8 rounded-xl bg-[#F3EDE4] text-[10px] font-black text-[#6F6880]" onclick="setTotalPreset(8000)" type="button">¥8,000</button>
+</div>
+<p class="hidden mt-2 text-[10px] font-bold text-[#E0443A]" id="totalError"></p>
+<button class="mt-3 w-full h-11 rounded-2xl bg-[#1DC9A0] text-white text-[13px] font-black shadow-[0_4px_0_#129C7C] active:translate-y-[2px] active:shadow-[0_2px_0_#129C7C] transition" onclick="saveTotal()" type="button">保存总预算</button>
+<button class="hidden mt-2 w-full h-9 rounded-2xl text-[10px] font-bold text-[#B2AABE]" id="clearTotalBtn" onclick="clearTotal()" type="button">清除本月总预算</button>
+</div>
+</div>
+<div class="hidden absolute inset-0 z-50" id="catBudgetSheet">
+<div class="absolute inset-0 bg-[#1A1A2E]/45 backdrop-blur-[2px]" onclick="hide('catBudgetSheet')"></div>
+<div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] max-h-[88%] overflow-y-auto rounded-t-[30px] bg-[#FFF8EF] px-5 pt-3 pb-7 [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<div class="w-10 h-1.5 rounded-full bg-[#DED4C6] mx-auto"></div>
+<h3 class="text-[19px] font-black mt-3" id="catBudgetTitle">分类预算</h3>
+<p class="text-[10px] text-[#8B8398] mt-1">给这一类单独设个消费上限。</p>
+<div class="mt-3">
+<p class="text-[10px] font-bold text-[#8B8398] mb-1.5">选择分类</p>
+<div class="grid grid-cols-4 gap-2" id="catPicker"></div>
+</div>
+<div class="mt-3 rounded-2xl bg-white border-2 border-[#F0E9DE] px-4 py-3 focus-within:border-[#1DC9A0] transition">
+<p class="text-[9px] font-bold text-[#8B8398]">预算金额</p>
+<div class="flex items-center gap-1.5">
+<span class="text-[22px] font-black">¥</span>
+<input class="w-full bg-transparent text-[30px] font-black tabular-nums placeholder:text-[#D9D0C3] focus:outline-none" id="catBudgetInput" inputmode="decimal" min="0" placeholder="0" step="50" type="number">
+</div>
+</div>
+<p class="text-[9px] font-bold text-[#9A93A6] mt-2" id="catBudgetHint">这一分类本月已花 ¥0</p>
+<p class="hidden mt-1 text-[10px] font-bold text-[#E0443A]" id="catBudgetError"></p>
+<button class="mt-3 w-full h-11 rounded-2xl bg-[#1A1A2E] text-white text-[13px] font-black" onclick="saveCatBudget()" type="button">保存分类预算</button>
+<button class="hidden mt-2 w-full h-9 rounded-2xl text-[10px] font-bold text-[#E0443A]" id="removeCatBtn" onclick="removeCatBudget()" type="button">移除此分类预算</button>
+</div>
+</div>
+<div class="hidden absolute bottom-24 left-1/2 -translate-x-1/2 z-[60] rounded-full bg-[#1A1A2E] text-white text-[11px] font-bold px-4 py-2.5 shadow-xl" id="toast"></div>
+
+
+
+<script src="../assets/js/dlx.js"></script>
+<script src="../assets/js/pages/budget.js"></script>
+<script src="../assets/js/navigation.js"></script>
+</body></html>

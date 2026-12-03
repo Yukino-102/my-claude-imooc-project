@@ -1,0 +1,145 @@
+<!-- 每日账本 V1.0.1 原型 · 每日账本 · 登录 -->
+<!DOCTYPE html><html class="w-full h-full overflow-hidden" lang="zh-CN"><head>
+
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>每日账本 · 登录</title>
+<script src="../assets/vendor/tailwindcss.js"></script>
+<script src="../assets/vendor/iconify-icon.min.js"></script>
+<link rel="stylesheet" href="../assets/css/base.css">
+</head>
+<body data-page="login" class="w-full h-full m-0 overflow-hidden flex items-center justify-center bg-[#EFE4D5] font-sans antialiased text-[#1A1A2E]">
+<div class="relative w-full h-full max-w-[393px] max-h-[852px] bg-[#FFF8EF] overflow-hidden flex flex-col" id="app">
+<main class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<div class="px-5 pt-8">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-[14px] bg-[#1A1A2E] flex items-center justify-center text-[#FFC93C] shadow-[0_6px_0_#0F0F1C]">
+<iconify-icon icon="solar:notebook-bookmark-bold" width="20"></iconify-icon>
+</div>
+<div>
+<p class="text-[15px] font-black leading-none">每日账本</p>
+<p class="text-[9px] font-bold text-[#8B8398] mt-1">V1.0.1 · 本机优先</p>
+</div>
+</div>
+<a class="text-[11px] font-bold text-[#FF5B4D] bg-[#FFE9E3] px-3 py-2 rounded-full" href="register.html">注册新账号</a>
+</div>
+<section class="relative mt-6 overflow-hidden rounded-[32px] bg-[#FF5B4D] px-6 pt-6 pb-6 text-white shadow-[0_22px_45px_-24px_rgba(255,91,77,0.9)]">
+<div class="absolute -right-8 -top-10 w-32 h-32 rounded-full bg-[#FFC93C]/40"></div>
+<div class="absolute right-10 bottom-6 w-16 h-16 rounded-full bg-white/15"></div>
+<div class="absolute -left-6 bottom-0 w-20 h-20 rounded-full border-[10px] border-white/10"></div>
+<div class="relative">
+<p class="text-[10px] font-bold tracking-[0.18em] text-white/75">一次注册 · 30 天免登录</p>
+<h1 class="mt-2 text-[30px] font-black leading-[1.15] tracking-tight">打开就能记<br>5 秒一笔。</h1>
+<p class="mt-2 text-[12px] leading-relaxed text-white/85">记完就懂，钱到底去哪了。</p>
+<div class="mt-4 flex items-end gap-2">
+<div class="rounded-2xl bg-white/95 px-3 py-2 text-[#1A1A2E] rotate-[-3deg] shadow-lg">
+<p class="text-[9px] font-bold text-[#8B8398]">今天 · 咖啡</p>
+<p class="text-[16px] font-black">- ¥28</p>
+</div>
+<div class="rounded-2xl bg-[#1A1A2E] px-3 py-2 text-white rotate-[3deg] shadow-lg">
+<p class="text-[9px] font-bold text-white/60">本月结余</p>
+<p class="text-[16px] font-black text-[#FFC93C]">+ ¥7,214</p>
+</div>
+<div class="ml-auto w-12 h-12 rounded-full bg-white/20 flex items-center justify-center backdrop-blur">
+<iconify-icon icon="solar:wallet-money-bold" width="26"></iconify-icon>
+</div>
+</div>
+</div>
+</section>
+</div>
+<section class="px-5 mt-4">
+<div class="rounded-[28px] bg-white p-5 shadow-[0_20px_45px_-30px_rgba(26,26,46,0.55)] border border-[#1A1A2E]/5">
+<div class="hidden mb-4 rounded-2xl px-3 py-2.5 text-[11px] font-bold leading-relaxed" id="notice"></div>
+<div class="hidden mb-4 rounded-2xl bg-[#EAFBF5] px-3 py-2.5 text-[11px] font-bold text-[#0E8A72] flex items-center justify-between gap-2" id="sessionTip">
+<span id="sessionTipText">当前已有登录状态</span>
+<a class="shrink-0 px-2 py-1 rounded-full bg-[#1DC9A0] text-white" href="home.html">进入账本</a>
+</div>
+<div class="flex items-center justify-between">
+<h2 class="text-[20px] font-black tracking-tight">登录本机账号</h2>
+<span class="text-[9px] font-bold text-[#8B8398] bg-[#F5EFE5] px-2 py-1 rounded-full">仅此设备</span>
+</div>
+<p class="text-[11px] text-[#8B8398] mt-1 leading-relaxed">换设备可看不到你的账单，记得定期导出备份。</p>
+<form class="mt-4 space-y-3" onsubmit="doLogin(event)">
+<div>
+<label class="text-[10px] font-bold text-[#6F6880]" for="username">用户名</label>
+<div class="mt-1 flex items-center gap-2 rounded-2xl border-2 border-[#F0E9DE] bg-[#FCF9F3] px-3 h-12 focus-within:border-[#FF5B4D] transition">
+<iconify-icon class="text-[#B2AABE]" icon="solar:user-rounded-bold" width="18"></iconify-icon>
+<input autocomplete="username" class="w-full bg-transparent text-[13px] font-bold placeholder:text-[#BEB7C8] focus:outline-none" id="username" name="username" placeholder="输入注册时的用户名">
+</div>
+</div>
+<div>
+<label class="text-[10px] font-bold text-[#6F6880]" for="password">密码</label>
+<div class="mt-1 flex items-center gap-2 rounded-2xl border-2 border-[#F0E9DE] bg-[#FCF9F3] px-3 h-12 focus-within:border-[#FF5B4D] transition">
+<iconify-icon class="text-[#B2AABE]" icon="solar:lock-password-bold" width="18"></iconify-icon>
+<input autocomplete="current-password" class="w-full bg-transparent text-[13px] font-bold placeholder:text-[#BEB7C8] focus:outline-none" id="password" name="password" placeholder="输入本机账号密码" type="password">
+<button aria-label="显示或隐藏密码" class="text-[#B2AABE] shrink-0" onclick="togglePwd()" type="button">
+<iconify-icon icon="solar:eye-bold" id="eyeIcon" width="18"></iconify-icon>
+</button>
+</div>
+</div>
+<div class="hidden rounded-xl bg-[#FFF0ED] px-3 py-2 text-[11px] font-bold text-[#E0443A]" id="errorBox"></div>
+<div class="flex items-center justify-between pt-1">
+<label class="flex items-center gap-2 text-[11px] font-bold text-[#6F6880] cursor-pointer">
+<input checked="" class="w-4 h-4 rounded accent-[#FF5B4D]" id="remember" type="checkbox">
+                保持登录 30 天
+              </label>
+<button class="text-[11px] font-bold text-[#FF5B4D]" onclick="show('forgotSheet')" type="button">忘记密码？</button>
+</div>
+<button class="w-full h-12 rounded-2xl bg-[#FF5B4D] text-white text-[14px] font-black shadow-[0_5px_0_#D9483C] active:translate-y-[2px] active:shadow-[0_3px_0_#D9483C] transition flex items-center justify-center gap-2" type="submit">
+<iconify-icon icon="solar:login-3-bold" width="18"></iconify-icon>
+              登录并开始记账
+            </button>
+</form>
+<div class="flex items-center gap-3 my-4">
+<div class="flex-1 h-px bg-[#EFE7DB]"></div>
+<span class="text-[9px] font-bold text-[#B2AABE]">没有账号？先看看</span>
+<div class="flex-1 h-px bg-[#EFE7DB]"></div>
+</div>
+<button class="w-full h-11 rounded-2xl border-2 border-[#1A1A2E] bg-[#FFF8EF] text-[12px] font-black flex items-center justify-center gap-2 active:translate-y-[1px] transition" onclick="demoLogin()" type="button">
+<span class="text-base">🍊</span>
+            一键体验演示账号
+            <span class="text-[9px] font-bold text-[#8B8398]">xiaolin / 123456</span>
+</button>
+<p class="text-center text-[11px] font-bold text-[#8B8398] mt-4">
+            还没有账号？
+            <a class="text-[#FF5B4D] underline decoration-2 underline-offset-2" href="register.html">去注册</a>
+</p>
+</div>
+</section>
+<div class="px-7 pt-4 pb-7">
+<div class="rounded-2xl border border-dashed border-[#D9CFC0] bg-[#FBF5EB] px-3.5 py-3 flex gap-2.5">
+<iconify-icon class="text-[#8B8398] shrink-0" icon="solar:shield-keyhole-bold" width="18"></iconify-icon>
+<p class="text-[10px] leading-relaxed text-[#7A7285] font-medium">
+            账号与账单仅存本机、不上传、不支持跨设备；忘记密码无法找回，请定期导出备份。
+          </p>
+</div>
+<p class="text-center text-[9px] font-bold text-[#B2AABE] mt-4">每日账本 · 数据留在你自己的设备里</p>
+</div>
+</main>
+</div>
+<div class="hidden absolute inset-0 z-50" id="forgotSheet">
+<div class="absolute inset-0 bg-[#1A1A2E]/45 backdrop-blur-[2px]" onclick="hide('forgotSheet')"></div>
+<div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] rounded-t-[30px] bg-[#FFF8EF] p-5 pb-7">
+<div class="w-10 h-1.5 rounded-full bg-[#DED4C6] mx-auto mb-4"></div>
+<div class="w-12 h-12 rounded-2xl bg-[#FFE9E3] text-[#FF5B4D] flex items-center justify-center">
+<iconify-icon icon="solar:key-minimalistic-square-bold" width="26"></iconify-icon>
+</div>
+<h3 class="text-[19px] font-black mt-3">本机账号无法找回密码</h3>
+<p class="text-[12px] leading-relaxed text-[#7A7285] mt-2">
+        每日账本不保存云端账号，也没有邮箱或手机号可以验证。忘记密码时，可以重新注册一个账号，再通过备份文件恢复账单。
+      </p>
+<div class="mt-4 rounded-2xl bg-white p-3 text-[11px] leading-relaxed text-[#6F6880] font-medium">
+        建议现在：登录后前往「设置 → 备份与恢复」，导出一份 JSON 备份，存到自己的网盘或电脑里。
+      </div>
+<button class="mt-4 w-full h-11 rounded-2xl bg-[#1A1A2E] text-white text-[13px] font-black" onclick="hide('forgotSheet')" type="button">我知道了</button>
+</div>
+</div>
+<div class="hidden absolute bottom-24 left-1/2 -translate-x-1/2 z-[60] rounded-full bg-[#1A1A2E] text-white text-[11px] font-bold px-4 py-2.5 shadow-xl" id="toast"></div>
+
+
+
+<script src="../assets/js/dlx.js"></script>
+<script src="../assets/js/pages/login.js"></script>
+<script src="../assets/js/navigation.js"></script>
+</body></html>

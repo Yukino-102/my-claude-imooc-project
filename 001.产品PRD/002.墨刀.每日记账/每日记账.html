@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<html class="w-full h-full overflow-hidden" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>每日账本 · 登录</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+</head>
+<body class="w-full h-full m-0 overflow-hidden flex items-center justify-center bg-[#EFE4D5] font-sans antialiased text-[#1A1A2E]">
+<div class="relative w-full h-full max-w-[393px] max-h-[852px] bg-[#FFF8EF] overflow-hidden flex flex-col" id="app">
+<main class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<div class="px-5 pt-8">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-[14px] bg-[#1A1A2E] flex items-center justify-center text-[#FFC93C] shadow-[0_6px_0_#0F0F1C]">
+<iconify-icon icon="solar:notebook-bookmark-bold" width="20"></iconify-icon>
+</div>
+<div>
+<p class="text-[15px] font-black leading-none">每日账本</p>
+<p class="text-[9px] font-bold text-[#8B8398] mt-1">V1.0.1 · 本机优先</p>
+</div>
+</div>
+<a class="text-[11px] font-bold text-[#FF5B4D] bg-[#FFE9E3] px-3 py-2 rounded-full" href="https://modao.cc/agent-py/workspace/6b065bd009b96377f671fb78/daily-ledger.html/register.html?render_html=true">注册新账号</a>
+</div>
+<section class="relative mt-6 overflow-hidden rounded-[32px] bg-[#FF5B4D] px-6 pt-6 pb-6 text-white shadow-[0_22px_45px_-24px_rgba(255,91,77,0.9)]">
+<div class="absolute -right-8 -top-10 w-32 h-32 rounded-full bg-[#FFC93C]/40"></div>
+<div class="absolute right-10 bottom-6 w-16 h-16 rounded-full bg-white/15"></div>
+<div class="absolute -left-6 bottom-0 w-20 h-20 rounded-full border-[10px] border-white/10"></div>
+<div class="relative">
+<p class="text-[10px] font-bold tracking-[0.18em] text-white/75">一次注册 · 30 天免登录</p>
+<h1 class="mt-2 text-[30px] font-black leading-[1.15] tracking-tight">打开就能记<br/>5 秒一笔。</h1>
+<p class="mt-2 text-[12px] leading-relaxed text-white/85">记完就懂，钱到底去哪了。</p>
+<div class="mt-4 flex items-end gap-2">
+<div class="rounded-2xl bg-white/95 px-3 py-2 text-[#1A1A2E] rotate-[-3deg] shadow-lg">
+<p class="text-[9px] font-bold text-[#8B8398]">今天 · 咖啡</p>
+<p class="text-[16px] font-black">- ¥28</p>
+</div>
+<div class="rounded-2xl bg-[#1A1A2E] px-3 py-2 text-white rotate-[3deg] shadow-lg">
+<p class="text-[9px] font-bold text-white/60">本月结余</p>
+<p class="text-[16px] font-black text-[#FFC93C]">+ ¥7,214</p>
+</div>
+<div class="ml-auto w-12 h-12 rounded-full bg-white/20 flex items-center justify-center backdrop-blur">
+<iconify-icon icon="solar:wallet-money-bold" width="26"></iconify-icon>
+</div>
+</div>
+</div>
+</section>
+</div>
+<section class="px-5 mt-4">
+<div class="rounded-[28px] bg-white p-5 shadow-[0_20px_45px_-30px_rgba(26,26,46,0.55)] border border-[#1A1A2E]/5">
+<div class="hidden mb-4 rounded-2xl px-3 py-2.5 text-[11px] font-bold leading-relaxed" id="notice"></div>
+<div class="hidden mb-4 rounded-2xl bg-[#EAFBF5] px-3 py-2.5 text-[11px] font-bold text-[#0E8A72] flex items-center justify-between gap-2" id="sessionTip">
+<span id="sessionTipText">当前已有登录状态</span>
+<a class="shrink-0 px-2 py-1 rounded-full bg-[#1DC9A0] text-white" href="https://modao.cc/agent-py/workspace/6b065bd009b96377f671fb78/daily-ledger.html/home.html?render_html=true">进入账本</a>
+</div>
+<div class="flex items-center justify-between">
+<h2 class="text-[20px] font-black tracking-tight">登录本机账号</h2>
+<span class="text-[9px] font-bold text-[#8B8398] bg-[#F5EFE5] px-2 py-1 rounded-full">仅此设备</span>
+</div>
+<p class="text-[11px] text-[#8B8398] mt-1 leading-relaxed">换设备可看不到你的账单，记得定期导出备份。</p>
+<form class="mt-4 space-y-3" onsubmit="doLogin(event)">
+<div>
+<label class="text-[10px] font-bold text-[#6F6880]" for="username">用户名</label>
+<div class="mt-1 flex items-center gap-2 rounded-2xl border-2 border-[#F0E9DE] bg-[#FCF9F3] px-3 h-12 focus-within:border-[#FF5B4D] transition">
+<iconify-icon class="text-[#B2AABE]" icon="solar:user-rounded-bold" width="18"></iconify-icon>
+<input autocomplete="username" class="w-full bg-transparent text-[13px] font-bold placeholder:text-[#BEB7C8] focus:outline-none" id="username" name="username" placeholder="输入注册时的用户名"/>
+</div>
+</div>
+<div>
+<label class="text-[10px] font-bold text-[#6F6880]" for="password">密码</label>
+<div class="mt-1 flex items-center gap-2 rounded-2xl border-2 border-[#F0E9DE] bg-[#FCF9F3] px-3 h-12 focus-within:border-[#FF5B4D] transition">
+<iconify-icon class="text-[#B2AABE]" icon="solar:lock-password-bold" width="18"></iconify-icon>
+<input autocomplete="current-password" class="w-full bg-transparent text-[13px] font-bold placeholder:text-[#BEB7C8] focus:outline-none" id="password" name="password" placeholder="输入本机账号密码" type="password"/>
+<button aria-label="显示或隐藏密码" class="text-[#B2AABE] shrink-0" onclick="togglePwd()" type="button">
+<iconify-icon icon="solar:eye-bold" id="eyeIcon" width="18"></iconify-icon>
+</button>
+</div>
+</div>
+<div class="hidden rounded-xl bg-[#FFF0ED] px-3 py-2 text-[11px] font-bold text-[#E0443A]" id="errorBox"></div>
+<div class="flex items-center justify-between pt-1">
+<label class="flex items-center gap-2 text-[11px] font-bold text-[#6F6880] cursor-pointer">
+<input checked="" class="w-4 h-4 rounded accent-[#FF5B4D]" id="remember" type="checkbox"/>
+                保持登录 30 天
+              </label>
+<button class="text-[11px] font-bold text-[#FF5B4D]" onclick="show('forgotSheet')" type="button">忘记密码？</button>
+</div>
+<button class="w-full h-12 rounded-2xl bg-[#FF5B4D] text-white text-[14px] font-black shadow-[0_5px_0_#D9483C] active:translate-y-[2px] active:shadow-[0_3px_0_#D9483C] transition flex items-center justify-center gap-2" type="submit">
+<iconify-icon icon="solar:login-3-bold" width="18"></iconify-icon>
+              登录并开始记账
+            </button>
+</form>
+<div class="flex items-center gap-3 my-4">
+<div class="flex-1 h-px bg-[#EFE7DB]"></div>
+<span class="text-[9px] font-bold text-[#B2AABE]">没有账号？先看看</span>
+<div class="flex-1 h-px bg-[#EFE7DB]"></div>
+</div>
+<button class="w-full h-11 rounded-2xl border-2 border-[#1A1A2E] bg-[#FFF8EF] text-[12px] font-black flex items-center justify-center gap-2 active:translate-y-[1px] transition" onclick="demoLogin()" type="button">
+<span class="text-base">🍊</span>
+            一键体验演示账号
+            <span class="text-[9px] font-bold text-[#8B8398]">xiaolin / 123456</span>
+</button>
+<p class="text-center text-[11px] font-bold text-[#8B8398] mt-4">
+            还没有账号？
+            <a class="text-[#FF5B4D] underline decoration-2 underline-offset-2" href="https://modao.cc/agent-py/workspace/6b065bd009b96377f671fb78/daily-ledger.html/register.html?render_html=true">去注册</a>
+</p>
+</div>
+</section>
+<div class="px-7 pt-4 pb-7">
+<div class="rounded-2xl border border-dashed border-[#D9CFC0] bg-[#FBF5EB] px-3.5 py-3 flex gap-2.5">
+<iconify-icon class="text-[#8B8398] shrink-0" icon="solar:shield-keyhole-bold" width="18"></iconify-icon>
+<p class="text-[10px] leading-relaxed text-[#7A7285] font-medium">
+            账号与账单仅存本机、不上传、不支持跨设备；忘记密码无法找回，请定期导出备份。
+          </p>
+</div>
+<p class="text-center text-[9px] font-bold text-[#B2AABE] mt-4">每日账本 · 数据留在你自己的设备里</p>
+</div>
+</main>
+</div>
+<div class="hidden absolute inset-0 z-50" id="forgotSheet">
+<div class="absolute inset-0 bg-[#1A1A2E]/45 backdrop-blur-[2px]" onclick="hide('forgotSheet')"></div>
+<div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] rounded-t-[30px] bg-[#FFF8EF] p-5 pb-7">
+<div class="w-10 h-1.5 rounded-full bg-[#DED4C6] mx-auto mb-4"></div>
+<div class="w-12 h-12 rounded-2xl bg-[#FFE9E3] text-[#FF5B4D] flex items-center justify-center">
+<iconify-icon icon="solar:key-minimalistic-square-bold" width="26"></iconify-icon>
+</div>
+<h3 class="text-[19px] font-black mt-3">本机账号无法找回密码</h3>
+<p class="text-[12px] leading-relaxed text-[#7A7285] mt-2">
+        每日账本不保存云端账号，也没有邮箱或手机号可以验证。忘记密码时，可以重新注册一个账号，再通过备份文件恢复账单。
+      </p>
+<div class="mt-4 rounded-2xl bg-white p-3 text-[11px] leading-relaxed text-[#6F6880] font-medium">
+        建议现在：登录后前往「设置 → 备份与恢复」，导出一份 JSON 备份，存到自己的网盘或电脑里。
+      </div>
+<button class="mt-4 w-full h-11 rounded-2xl bg-[#1A1A2E] text-white text-[13px] font-black" onclick="hide('forgotSheet')" type="button">我知道了</button>
+</div>
+</div>
+<div class="hidden absolute bottom-24 left-1/2 -translate-x-1/2 z-[60] rounded-full bg-[#1A1A2E] text-white text-[11px] font-bold px-4 py-2.5 shadow-xl" id="toast"></div>
+<script>
+    const DLX = (() => {
+      const UK='dl_users_v1', SK='dl_session_v1', DEMO='dl_seed_demo_v1';
+      const DK=u=>'dl_data_v1_'+u;
+      const pad=n=>String(n).padStart(2,'0');
+      const monthKey=(d=new Date())=>`${d.getFullYear()}-${pad(d.getMonth()+1)}`;
+      const dateKey=(d=new Date())=>`${monthKey(d)}-${pad(d.getDate())}`;
+      const BASE_CATS={
+        expense:[
+          {id:'food',name:'餐饮',emoji:'🍜',color:'#FF6B5A'},
+          {id:'transport',name:'交通',emoji:'🚇',color:'#2F80ED'},
+          {id:'shopping',name:'购物',emoji:'🛍️',color:'#7B61FF'},
+          {id:'fun',name:'娱乐',emoji:'🎮',color:'#FF7AA2'},
+          {id:'home',name:'居住',emoji:'🏠',color:'#1DC9A0'},
+          {id:'coffee',name:'咖啡',emoji:'☕',color:'#C98A3C'},
+          {id:'study',name:'学习',emoji:'📚',color:'#0EA5A5'},
+          {id:'health',name:'医疗',emoji:'💊',color:'#FF4D6D'},
+          {id:'other',name:'其他',emoji:'✨',color:'#8B8398'}
+        ],
+        income:[
+          {id:'salary',name:'工资',emoji:'💼',color:'#1DC9A0'},
+          {id:'parttime',name:'兼职',emoji:'🧩',color:'#FFC93C'},
+          {id:'gift',name:'红包',emoji:'🧧',color:'#FF5B4D'},
+          {id:'invest',name:'理财',emoji:'📈',color:'#2F80ED'}
+        ]
+      };
+      function getUsers(){ try{ const a=JSON.parse(localStorage.getItem(UK)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+      function setUsers(a){ localStorage.setItem(UK, JSON.stringify(a)); }
+      function makeSeed(){
+        const now=new Date();
+        const cats=JSON.parse(JSON.stringify(BASE_CATS));
+        const bills=[];
+        let id=1;
+        const pools=[
+          ['food',[['楼下牛肉面',22,32],['轻食沙拉',32,45],['和室友吃火锅',88,150],['早餐豆浆油条',8,15],['便利店饭团',12,22],['周末早茶',55,88],['奶茶一杯',15,24],['深夜烧烤',58,96],['食堂两荤一素',18,28]],11],
+          ['transport',[['地铁通勤',4,8],['打车回家',26,45],['共享单车月卡',16,16],['高铁去杭州',73,120],['公交充值',20,50]],5],
+          ['coffee',[['冰美式',18,24],['燕麦拿铁',26,32],['手冲咖啡豆',48,68],['下午续命拿铁',26,32],['冷萃美式',22,28]],6],
+          ['shopping',[['冬季针织衫',159,299],['耳机保护壳',29,49],['洗衣液和纸巾',45,68],['香薰蜡烛',69,99],['淘宝小物',19,39]],4],
+          ['fun',[['电影票《好东西》',45,68],['剧本杀',88,128],['游戏月卡',30,30],['livehouse 门票',120,180]],3],
+          ['study',[['设计课订阅',68,128],['一本小说',39,59],['英语网课',99,199]],2],
+          ['health',[['感冒药',25,45],['牙科检查',120,180]],1],
+          ['other',[['朋友生日礼物',88,128],['快递费',12,20],['公益捐款',50,50]],2]
+        ];
+        for(let back=5;back>=0;back--){
+          const base=new Date(now.getFullYear(), now.getMonth()-back, 1);
+          const y=base.getFullYear(), m=base.getMonth()+1;
+          const lastDay= back===0 ? now.getDate() : new Date(y, m, 0).getDate();
+          let s=(back+1)*97+13;
+          const r=()=>{ s=(s*9301+49297)%233280; return s/233280; };
+          const push=(type,cat,note,amt,day)=>{
+            if(day<1||day>lastDay) return;
+            bills.push({id:'b'+(id++),type,categoryId:cat,amount:Math.round(amt*100)/100,date:`${y}-${pad(m)}-${pad(day)}`,note,createdAt:new Date(y,m-1,day,9,30).toISOString()});
+          };
+          push('expense','home','房租',2500,5);
+          push('income','salary','月度工资',12000,10);
+          if(r()>0.3) push('income','parttime','周末兼职',600+Math.round(r()*6)*100,18);
+          if(r()>0.55) push('income','gift','家人红包',200,1);
+          pools.forEach(([cat,list,count])=>{
+            for(let i=0;i<count;i++){
+              const it=list[Math.floor(r()*list.length)];
+              const day=1+Math.floor(r()*lastDay);
+              push('expense',cat,it[0],it[1]+r()*(it[2]-it[1]),day);
+            }
+          });
+        }
+        bills.sort((a,b)=> b.date.localeCompare(a.date) || String(b.id).localeCompare(String(a.id)));
+        return {
+          version:'1.0.1',
+          profile:{nickname:'小林'},
+          categories:cats,
+          bills,
+          budgets:{total:5500,cats:{food:1000,transport:300,shopping:700,fun:400,coffee:150,home:2500,study:200,health:150,other:100}},
+          settings:{privacyLock:false,pin:'',remind:true},
+          createdAt:new Date().toISOString()
+        };
+      }
+      function emptyData(username){
+        return {
+          version:'1.0.1',
+          profile:{nickname:username},
+          categories:JSON.parse(JSON.stringify(BASE_CATS)),
+          bills:[],
+          budgets:{total:0,cats:{}},
+          settings:{privacyLock:false,pin:'',remind:true},
+          createdAt:new Date().toISOString()
+        };
+      }
+      function ensureDemo(){
+        try{
+          if(localStorage.getItem(DEMO)) return;
+          const users=getUsers();
+          if(!users.some(u=>u.username==='xiaolin')){
+            const created=new Date(Date.now()-86*864e5).toISOString();
+            users.push({username:'xiaolin',password:'123456',createdAt:created});
+            setUsers(users);
+            localStorage.setItem(DK('xiaolin'), JSON.stringify(makeSeed()));
+          }
+          localStorage.setItem(DEMO,'1');
+        }catch(e){}
+      }
+      function setSession(username, remember){
+        const now=Date.now();
+        const sess={username,loginAt:now,expireAt:now+(remember?30*864e5:12*36e5),remember:!!remember};
+        const raw=JSON.stringify(sess);
+        localStorage.removeItem(SK);
+        sessionStorage.removeItem(SK);
+        (remember?localStorage:sessionStorage).setItem(SK,raw);
+        sessionStorage.setItem('dl_unlocked','1');
+      }
+      function getSession(){
+        for(const store of [sessionStorage, localStorage]){
+          const raw=store.getItem(SK);
+          if(!raw) continue;
+          try{
+            const s=JSON.parse(raw);
+            if(!s.expireAt || Date.now()>s.expireAt){
+              store.removeItem(SK);
+              localStorage.setItem('dl_expired_v1','1');
+              continue;
+            }
+            return s;
+          }catch(e){ store.removeItem(SK); }
+        }
+        return null;
+      }
+      function logout(){
+        localStorage.removeItem(SK);
+        sessionStorage.removeItem(SK);
+        sessionStorage.removeItem('dl_unlocked');
+      }
+      function loadData(session){
+        const s=session||getSession();
+        if(!s) return null;
+        let d=null;
+        try{ d=JSON.parse(localStorage.getItem(DK(s.username))||'null'); }catch(e){}
+        if(!d || !Array.isArray(d.bills)){ d=emptyData(s.username); localStorage.setItem(DK(s.username),JSON.stringify(d)); }
+        d.categories=d.categories||JSON.parse(JSON.stringify(BASE_CATS));
+        d.categories.expense=d.categories.expense||[];
+        d.categories.income=d.categories.income||[];
+        d.budgets=d.budgets||{total:0,cats:{}};
+        d.budgets.cats=d.budgets.cats||{};
+        d.settings=d.settings||{privacyLock:false,pin:'',remind:true};
+        d.profile=d.profile||{nickname:s.username};
+        return d;
+      }
+      function saveData(d){
+        const s=getSession();
+        if(!s) return false;
+        localStorage.setItem(DK(s.username),JSON.stringify(d));
+        return true;
+      }
+      function catOf(d,id){
+        const all=(d.categories.expense||[]).concat(d.categories.income||[]);
+        return all.find(c=>c.id===id)||{id:'other',name:'其他',emoji:'✨',color:'#8B8398'};
+      }
+      function fmt(n){
+        const v=Number(n)||0;
+        return v.toLocaleString('zh-CN',{minimumFractionDigits: v%1===0?0:2, maximumFractionDigits:2});
+      }
+      function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+      return {BASE_CATS,DK,pad,monthKey,dateKey,getUsers,setUsers,makeSeed,emptyData,ensureDemo,setSession,getSession,logout,loadData,saveData,catOf,fmt,esc};
+    })();
+
+    DLX.ensureDemo();
+
+    function show(id){ document.getElementById(id).classList.remove('hidden'); }
+    function hide(id){ document.getElementById(id).classList.add('hidden'); }
+    let toastTimer=null;
+    function toast(msg){
+      const el=document.getElementById('toast');
+      el.textContent=msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer=setTimeout(()=>el.classList.add('hidden'),1800);
+    }
+    function togglePwd(){
+      const inp=document.getElementById('password');
+      const icon=document.getElementById('eyeIcon');
+      const showNow=inp.type==='password';
+      inp.type=showNow?'text':'password';
+      icon.setAttribute('icon',showNow?'solar:eye-closed-bold':'solar:eye-bold');
+    }
+    function error(msg){
+      const box=document.getElementById('errorBox');
+      box.textContent=msg;
+      box.classList.remove('hidden');
+      box.classList.add('animate-pulse');
+      setTimeout(()=>box.classList.remove('animate-pulse'),700);
+    }
+    function doLogin(e){
+      e.preventDefault();
+      const u=document.getElementById('username').value.trim();
+      const p=document.getElementById('password').value;
+      const remember=document.getElementById('remember').checked;
+      document.getElementById('errorBox').classList.add('hidden');
+      if(!u||!p){ error('请填写用户名和密码'); return; }
+      const user=DLX.getUsers().find(x=>x.username===u);
+      if(!user){ error('没有找到这个本机账号，先去注册一个吧'); return; }
+      if(user.password!==p){ error('密码不对，再试一次。本机账号无法找回密码'); return; }
+      DLX.setSession(user.username, remember);
+      localStorage.removeItem('dl_expired_v1');
+      location.replace('home.html');
+    }
+    function demoLogin(){
+      DLX.ensureDemo();
+      DLX.setSession('xiaolin', true);
+      location.replace('home.html');
+    }
+    function bootNotice(){
+      const box=document.getElementById('notice');
+      let msg='', cls='';
+      if(localStorage.getItem('dl_deleted_v1')){
+        msg='账号已注销，该账号下所有账单已删除，且无法恢复。';
+        cls='bg-[#FFE9E3] text-[#E0443A]';
+        localStorage.removeItem('dl_deleted_v1');
+      }else if(localStorage.getItem('dl_switch_v1')){
+        msg='已退出上一账号，本页不会显示它的任何数据。';
+        cls='bg-[#EAF4FF] text-[#2F6FD0]';
+        localStorage.removeItem('dl_switch_v1');
+      }else if(localStorage.getItem('dl_expired_v1')){
+        msg='登录状态已过期（30 天免登录到期），请重新登录。';
+        cls='bg-[#FFF4D6] text-[#9A6B00]';
+        localStorage.removeItem('dl_expired_v1');
+      }
+      if(msg){
+        box.textContent=msg;
+        box.className=' mb-4 rounded-2xl px-3 py-2.5 text-[11px] font-bold leading-relaxed '+cls;
+        box.classList.remove('hidden');
+      }
+      const s=DLX.getSession();
+      if(s){
+        const tip=document.getElementById('sessionTip');
+        tip.classList.remove('hidden');
+        document.getElementById('sessionTipText').textContent='当前已登录：'+s.username;
+        document.getElementById('username').value=s.username;
+      }
+    }
+    bootNotice();
+  </script>
+</body>
+</html>
