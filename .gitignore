@@ -5,11 +5,13 @@ coverage/
 
 # Local Claude Code settings
 **/.claude/settings.local.json
+001.产品PRD/.claude/
 
 # Debug artifacts
 001.产品PRD/002.每日账本网站/debug.html
 001.产品PRD/002.每日账本网站/dom.txt
 001.产品PRD/002.每日账本网站/shot-mobile.png
+**/.tmp/
 
 # OS / editor noise
 .DS_Store

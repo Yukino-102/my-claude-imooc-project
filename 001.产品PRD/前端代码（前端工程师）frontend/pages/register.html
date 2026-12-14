@@ -77,8 +77,8 @@
 <input class="mt-0.5 w-4 h-4 shrink-0 rounded accent-[#1DC9A0]" id="agree" type="checkbox">
 <span class="text-[10px] leading-relaxed text-[#7A7285] font-medium">
                 我已阅读并同意
-                <button class="text-[#0E8A72] font-bold underline decoration-2 underline-offset-2" onclick="show('termsSheet')" type="button">《本机存储与使用说明》</button>
-                ，理解账号只在当前设备可用。
+                <button class="text-[#0E8A72] font-bold underline decoration-2 underline-offset-2" onclick="show('termsSheet')" type="button">《账号与数据说明》</button>
+                ，理解账号信息会保存到本机 MySQL，账单仍保存在浏览器本地。
               </span>
 </label>
 <button class="w-full h-12 rounded-2xl bg-[#1DC9A0] text-white text-[14px] font-black shadow-[0_5px_0_#129C7C] active:translate-y-[2px] active:shadow-[0_3px_0_#129C7C] transition flex items-center justify-center gap-2" type="submit">
@@ -96,7 +96,7 @@
 </section>
 <div class="px-7 pt-4 pb-8">
 <p class="text-[10px] leading-relaxed text-center text-[#8B8398]">
-          注册成功后会自动登录，并为你准备好默认分类。<br>所有数据保存在浏览器本地，建议每月导出一次备份。
+          注册成功后会自动登录，并在 MySQL 中初始化默认分类。<br>账号保存到本地 MySQL，账单仍保存在浏览器本地，建议每月导出一次备份。
         </p>
 </div>
 </main>
@@ -105,11 +105,11 @@
 <div class="absolute inset-0 bg-[#1A1A2E]/45 backdrop-blur-[2px]" onclick="hide('termsSheet')"></div>
 <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[393px] max-h-[80%] overflow-y-auto rounded-t-[30px] bg-[#FFF8EF] p-5 pb-7 [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
 <div class="w-10 h-1.5 rounded-full bg-[#DED4C6] mx-auto mb-4"></div>
-<h3 class="text-[19px] font-black">本机存储与使用说明</h3>
+<h3 class="text-[19px] font-black">账号与数据说明</h3>
 <div class="mt-3 space-y-3 text-[11px] leading-relaxed text-[#6F6880]">
-<p><strong class="text-[#1A1A2E]">1. 账号只在当前设备。</strong>用户名与密码哈希保存在当前浏览器的本地存储中，不上传服务器，不支持跨设备登录，换浏览器也可能看不到数据。</p>
+<p><strong class="text-[#1A1A2E]">1. 账号保存在本地 MySQL。</strong>用户名与密码哈希（PBKDF2-SHA256 加盐）保存在本机 MySQL 数据库的 dl_user 表；账单暂时仍保存在当前浏览器中，换浏览器或设备可能看不到本地账单。</p>
 <p><strong class="text-[#1A1A2E]">2. 密码无法找回。</strong>本产品不收集手机号或邮箱，忘记密码时只能重新注册；账单可以通过之前导出的备份文件恢复。</p>
-<p><strong class="text-[#1A1A2E]">3. 清理浏览器数据会删除账单。</strong>清除网站数据、卸载浏览器或使用隐私模式退出，都可能导致数据丢失，请定期导出 JSON 备份。</p>
+<p><strong class="text-[#1A1A2E]">3. 清理浏览器数据会删除本地账单。</strong>清除网站数据、卸载浏览器或使用隐私模式退出，都可能导致本地账单丢失；MySQL 中的账号仍会保留。请定期导出 JSON 备份。</p>
 <p><strong class="text-[#1A1A2E]">4. 注销不可恢复。</strong>注销账号会删除当前账号的全部账单、分类和预算设置，且无法撤销。</p>
 <p><strong class="text-[#1A1A2E]">5. 隐私锁。</strong>可在设置中开启 4 位 PIN 隐私锁；PIN 只在本机校验，忘记 PIN 可使用账号密码重新登录。</p>
 </div>
@@ -121,6 +121,7 @@
 
 
 <script src="../assets/js/dlx.js"></script>
+<script src="../assets/js/auth-api.js"></script>
 <script src="../assets/js/pages/register.js"></script>
 <script src="../assets/js/navigation.js"></script>
 </body></html>

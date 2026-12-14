@@ -23,6 +23,30 @@
       el.className='relative w-11 h-6 rounded-full transition '+(on?(color||'bg-[#1DC9A0]'):'bg-[#E2D9CC]');
       el.innerHTML=`<span class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform ${on?'translate-x-5':''}"></span>`;
     }
+    function formatRegisterTime(value){
+      const d=value instanceof Date?value:new Date(value);
+      if(isNaN(d.getTime())) return '';
+      const pad=n=>String(n).padStart(2,'0');
+      return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 ${pad(d.getHours())}:${pad(d.getMinutes())} 注册`;
+    }
+    async function loadRegisterTime(){
+      const el=document.getElementById('joinLabel');
+      if(!el) return;
+      // 先展示服务端 dl_user.created_at（来自 MySQL）
+      try{
+        if(!window.DLAuth) throw new Error('auth api missing');
+        const result=await DLAuth.me();
+        const iso=result&&result.user&&result.user.createdAt;
+        const text=formatRegisterTime(iso);
+        if(!text) throw new Error('invalid createdAt');
+        el.textContent=text;
+        return;
+      }catch(err){
+        // 兼容本机演示账号：没有服务端会话时回退到本地数据创建时间
+      }
+      const localText=DATA&&DATA.createdAt?formatRegisterTime(DATA.createdAt):'';
+      el.textContent=localText||'注册时间暂不可用';
+    }
     function render(){
       if(!DATA) return;
       const nick=DATA.profile.nickname||SESSION.username;
@@ -114,5 +138,5 @@
         location.replace('login.html');
       }
     }
-    if(AUTH){ render(); }
+    if(AUTH){ render(); loadRegisterTime(); }
   

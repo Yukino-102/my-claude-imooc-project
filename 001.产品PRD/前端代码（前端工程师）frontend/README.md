@@ -4,23 +4,29 @@
 
 本原型由墨刀导出的 11 个页面拆分整理而来，已重构为独立的多页面静态项目；所有页面使用本地相对链接，可直接互相跳转，不再依赖墨刀工作区。
 
-## 快速开始
+## 快速开始（登录/注册已接入后端）
 
-推荐用本地静态服务器打开，能保证多页面之间的登录状态和 `localStorage` 正常共享：
+登录、注册已经改为调用 `backend` 的 Express API，账号写入 MySQL 的 `daily_ledger.dl_user`。**必须通过后端同源访问**，Cookie 会话才能生效：
 
 ```bash
-cd 前端代码
-python -m http.server 8080
-# 浏览器打开 http://localhost:8080
+# 1. 启动后端（首次需要先配置 backend/.env，详见 backend/README.md）
+cd 前端代码（前端工程师）frontend/backend
+npm install
+npm start
+
+# 2. 浏览器打开
+# http://localhost:3000/pages/register.html  注册（新增 dl_user 记录）
+# http://localhost:3000/pages/login.html     登录
 ```
 
-也可以直接双击打开 `index.html`。部分浏览器对 `file://` 下的 `localStorage` 有跨文件隔离限制，如果发现登录后跳转下一页又回到登录页，请改用上面的本地服务器方式。
+注册成功后可在 Navicat 中刷新 `daily_ledger` → `dl_user`，看到新记录；`dl_category` 会有 16 个默认分类，`dl_auth_session` 会有会话记录。
 
-> Tailwind CSS、Iconify、ECharts 已放在 `assets/vendor/` 本地目录，Live Server 下不会再出现“页面有元素但没有 UI”的问题。Iconify 图标数据仍会按需从 Iconify API 加载，首次打开图标需要联网；Tailwind 与 ECharts 已本地可用。
+> 不要用 `python -m http.server 8080`、VS Code Live Server 或直接双击 `file://` 打开登录/注册页，这些方式无法访问后端 API。
+> 纯静态服务器仍可查看页面样式，但注册/登录会提示无法连接登录服务。
+
+> Tailwind CSS、Iconify、ECharts 已放在 `assets/vendor/` 本地目录；Iconify 图标数据仍会按需从 Iconify API 加载，首次打开图标需要联网。
 >
-> 注意：墨刀导出的 `tailwindcss.js` 在独立页面中不会生效，页面已统一改为本地 `assets/vendor/tailwindcss.js`，不要改回原来的墨刀 CDN 地址。
->
-> 首页、账单、统计、设置、预算、分类、备份和账号页会自动校验会话；未登录时会跳转 `pages/login.html`，登录后再返回对应流程。
+> 首页、账单、统计、设置、预算、分类、备份和账号页会自动校验本地会话；未登录时会跳转 `pages/login.html`，登录后再返回对应流程。账单数据目前仍保存在浏览器 `localStorage`，下一步再迁移到服务端。
 
 ## 演示账号
 
@@ -29,14 +35,14 @@ python -m http.server 8080
 密码：123456
 ```
 
-登录页提供「一键体验演示账号」。演示数据由 `assets/js/dlx.js` 的 `ensureDemo()` 自动生成。
+登录页的「体验本机演示账号」仍使用 `assets/js/dlx.js` 的 `ensureDemo()`，**只写浏览器本地、不写入 MySQL**，用于快速查看页面的本地演示。需要写入数据库的账号请走注册页或使用 `/backend` 的测试页。
 
 ## 页面与跳转
 
 | 分组 | 页面 | 主要入口 |
 | --- | --- | --- |
 | 账号与启动 | [登录](pages/login.html) | 启动、退出登录、切换账号 |
-| 账号与启动 | [注册本机账号](pages/register.html) | 登录页「注册新账号 / 去注册」 |
+| 账号与启动 | [注册账号](pages/register.html) | 登录页「注册新账号 / 去注册」 |
 | 账号与启动 | [隐私锁](pages/lock.html) | 开启隐私锁后进入首页前 |
 | 账号与启动 | [账号与安全](pages/account.html) | 首页头像、设置页账号卡片 |
 | 核心账本 | [首页 / 数据看板](pages/home.html) | 登录成功、底部「首页」 |

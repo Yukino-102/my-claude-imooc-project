@@ -52,29 +52,38 @@
       document.getElementById('errorBox').classList.add('hidden');
 
       if(!/^[A-Za-z][A-Za-z0-9_]{3,19}$/.test(u)){ error('用户名需为 4–20 位，以字母开头，可包含字母、数字和下划线'); return; }
-      if(DLX.getUsers().some(x=>x.username===u)){ error('这个用户名已经在本机注册过了'); return; }
       if(p.length<8||p.length>20||!/[A-Za-z]/.test(p)||!/\d/.test(p)){ error('密码需为 8–20 位，且同时包含字母和数字'); return; }
       if(/\s/.test(p)){ error('密码不能包含空格'); return; }
       if(p.toLowerCase()===u.toLowerCase()){ error('密码不能与用户名相同'); return; }
       if(p!==p2){ error('两次输入的密码不一致'); return; }
-      if(!agree){ error('请先勾选同意《本机存储与使用说明》'); return; }
+      if(!agree){ error('请先勾选同意《账号与数据说明》'); return; }
+      if(!window.DLAuth){ error('注册服务脚本未加载，请刷新页面重试'); return; }
 
-      const salt=DLX.randomSalt();
-      const hashed=await DLX.hashPassword(p,salt);
-      const users=DLX.getUsers();
-      users.push({
-        username:u,
-        passwordHash:hashed.hash,
-        passwordAlgo:hashed.algo,
-        passwordSalt:salt,
-        passwordIterations:DLX.PASSWORD_ITERATIONS,
-        createdAt:new Date().toISOString()
-      });
-      DLX.setUsers(users);
-      const data=DLX.emptyData(u);
-      data.profile.nickname=u;
-      localStorage.setItem(DLX.DK(u),JSON.stringify(data));
-      DLX.setSession(u,true);
-      location.replace(DLX.nextPage('home.html'));
+      const submitBtn=e.submitter||document.querySelector('form button[type="submit"]');
+      if(submitBtn) submitBtn.disabled=true;
+      try{
+        // 注册写入 MySQL：dl_user / dl_user_setting / dl_category / dl_auth_session
+        const result=await DLAuth.register({
+          username:u,
+          password:p,
+          passwordConfirm:p2,
+          agreedToTerms:agree,
+          remember:true
+        });
+        const username=(result.user&&result.user.username)||u;
+
+        // 以下仅用于兼容现有本地页面：为新账号准备本地空账本，并建立本地会话
+        if(!localStorage.getItem(DLX.DK(username))){
+          const data=DLX.emptyData(username);
+          data.profile.nickname=username;
+          localStorage.setItem(DLX.DK(username),JSON.stringify(data));
+        }
+        DLX.setSession(username,result.session?!!result.session.remember:true);
+        location.replace(DLX.nextPage('home.html'));
+      }catch(err){
+        error(err&&err.message?err.message:'注册失败，请稍后再试');
+      }finally{
+        if(submitBtn) submitBtn.disabled=false;
+      }
     }
   

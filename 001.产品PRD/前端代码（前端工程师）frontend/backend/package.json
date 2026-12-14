@@ -1,0 +1,22 @@
+{
+  "name": "daily-ledger-backend",
+  "version": "1.0.1",
+  "private": true,
+  "type": "module",
+  "description": "每日账本 V1.0.1 · 登录/注册后端（Express + MySQL）",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "check": "node --check src/server.js && node --check src/auth/routes.js && node --check src/auth/service.js && node --check src/auth/password.js && node --check src/auth/session.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mysql2": "^3.11.5"
+  }
+}

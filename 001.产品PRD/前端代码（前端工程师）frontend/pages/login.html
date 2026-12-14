@@ -19,7 +19,7 @@
 </div>
 <div>
 <p class="text-[15px] font-black leading-none">每日账本</p>
-<p class="text-[9px] font-bold text-[#8B8398] mt-1">V1.0.1 · 本机优先</p>
+<p class="text-[9px] font-bold text-[#8B8398] mt-1">V1.0.1 · 本地 MySQL 账号</p>
 </div>
 </div>
 <a class="text-[11px] font-bold text-[#FF5B4D] bg-[#FFE9E3] px-3 py-2 rounded-full" href="register.html">注册新账号</a>
@@ -56,10 +56,10 @@
 <a class="shrink-0 px-2 py-1 rounded-full bg-[#1DC9A0] text-white" href="home.html">进入账本</a>
 </div>
 <div class="flex items-center justify-between">
-<h2 class="text-[20px] font-black tracking-tight">登录本机账号</h2>
-<span class="text-[9px] font-bold text-[#8B8398] bg-[#F5EFE5] px-2 py-1 rounded-full">仅此设备</span>
+<h2 class="text-[20px] font-black tracking-tight">登录账号</h2>
+<span class="text-[9px] font-bold text-[#8B8398] bg-[#F5EFE5] px-2 py-1 rounded-full">MySQL 账号</span>
 </div>
-<p class="text-[11px] text-[#8B8398] mt-1 leading-relaxed">换设备可看不到你的账单，记得定期导出备份。</p>
+<p class="text-[11px] text-[#8B8398] mt-1 leading-relaxed">账号保存在本地 MySQL，账单仍保存在当前浏览器。</p>
 <form class="mt-4 space-y-3" onsubmit="doLogin(event)">
 <div>
 <label class="text-[10px] font-bold text-[#6F6880]" for="username">用户名</label>
@@ -72,7 +72,7 @@
 <label class="text-[10px] font-bold text-[#6F6880]" for="password">密码</label>
 <div class="mt-1 flex items-center gap-2 rounded-2xl border-2 border-[#F0E9DE] bg-[#FCF9F3] px-3 h-12 focus-within:border-[#FF5B4D] transition">
 <iconify-icon class="text-[#B2AABE]" icon="solar:lock-password-bold" width="18"></iconify-icon>
-<input autocomplete="current-password" class="w-full bg-transparent text-[13px] font-bold placeholder:text-[#BEB7C8] focus:outline-none" id="password" name="password" placeholder="输入本机账号密码" type="password">
+<input autocomplete="current-password" class="w-full bg-transparent text-[13px] font-bold placeholder:text-[#BEB7C8] focus:outline-none" id="password" name="password" placeholder="输入账号密码" type="password">
 <button aria-label="显示或隐藏密码" class="text-[#B2AABE] shrink-0" onclick="togglePwd()" type="button">
 <iconify-icon icon="solar:eye-bold" id="eyeIcon" width="18"></iconify-icon>
 </button>
@@ -98,8 +98,8 @@
 </div>
 <button class="w-full h-11 rounded-2xl border-2 border-[#1A1A2E] bg-[#FFF8EF] text-[12px] font-black flex items-center justify-center gap-2 active:translate-y-[1px] transition" onclick="demoLogin()" type="button">
 <span class="text-base">🍊</span>
-            一键体验演示账号
-            <span class="text-[9px] font-bold text-[#8B8398]">xiaolin / 123456</span>
+            体验本机演示账号
+            <span class="text-[9px] font-bold text-[#8B8398]">xiaolin / 123456 · 不写入 MySQL</span>
 </button>
 <p class="text-center text-[11px] font-bold text-[#8B8398] mt-4">
             还没有账号？
@@ -140,6 +140,7 @@
 
 
 <script src="../assets/js/dlx.js"></script>
+<script src="../assets/js/auth-api.js"></script>
 <script src="../assets/js/pages/login.js"></script>
 <script src="../assets/js/navigation.js"></script>
 </body></html>

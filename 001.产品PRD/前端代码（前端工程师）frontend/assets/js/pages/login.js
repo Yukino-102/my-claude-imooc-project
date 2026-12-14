@@ -36,35 +36,31 @@
       const remember=document.getElementById('remember').checked;
       document.getElementById('errorBox').classList.add('hidden');
       if(!u||!p){ error('请填写用户名和密码'); return; }
+      if(!window.DLAuth){ error('登录服务脚本未加载，请刷新页面重试'); return; }
 
-      const users=DLX.getUsers();
-      const user=users.find(x=>x.username===u);
-      if(!user){ error('用户名或密码错误'); return; }
-
-      let ok=false;
-      if(user.passwordHash){
-        ok=await DLX.verifyPassword(p,user);
-      }else if(typeof user.password==='string'){
-        // 兼容早期原型的明文数据：登录成功后立即升级为加盐哈希
-        ok=user.password===p;
-        if(ok){
-          const salt=DLX.randomSalt();
-          const hashed=await DLX.hashPassword(p,salt);
-          user.passwordHash=hashed.hash;
-          user.passwordAlgo=hashed.algo;
-          user.passwordSalt=salt;
-          user.passwordIterations=DLX.PASSWORD_ITERATIONS;
-          delete user.password;
-          DLX.setUsers(users.map(x=>x.username===user.username?user:x));
-        }
+      const submitBtn=e.submitter||document.querySelector('form button[type="submit"]');
+      if(submitBtn) submitBtn.disabled=true;
+      try{
+        const result=await DLAuth.login({username:u,password:p,remember:remember});
+        const username=(result.user&&result.user.username)||u;
+        const rememberFlag=result.session?!!result.session.remember:remember;
+        // 服务端登录成功后，同步建立本地会话，兼容首页/账单等仍使用 DLX 的页面
+        DLX.setSession(username,rememberFlag);
+        localStorage.removeItem('dl_expired_v1');
+        location.replace(DLX.nextPage('home.html'));
+      }catch(err){
+        error(err&&err.message?err.message:'登录失败，请稍后再试');
+      }finally{
+        if(submitBtn) submitBtn.disabled=false;
       }
-      if(!ok){ error('用户名或密码错误'); return; }
-
-      DLX.setSession(user.username, remember);
-      localStorage.removeItem('dl_expired_v1');
-      location.replace(DLX.nextPage('home.html'));
     }
-    function demoLogin(){
+    async function demoLogin(){
+      // 演示账号只在本机浏览器生效；若存在服务端会话，先退出避免残留 Cookie
+      try{
+        if(window.DLAuth) await DLAuth.logout();
+      }catch(err){
+        // 后端未启动时忽略，仍允许体验本机演示
+      }
       DLX.ensureDemo();
       DLX.setSession('xiaolin', true);
       location.replace(DLX.nextPage('home.html'));
